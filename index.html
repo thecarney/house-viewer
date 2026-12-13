@@ -7,8 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@450;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#d8d3ca,#1b1d1c);--panel:light-dark(#fbfaf7,#272a28);--ink:light-dark(#2a2420,#f0ece4);--soft:light-dark(#665a50,#b5aca0);--line:light-dark(#d2cabf,#414541);--on:light-dark(#5a4a3e,#d9a679);--onink:light-dark(#fff,#241a12);--acc:light-dark(#a8461a,#f0935c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#d8d3ca;--panel:#fbfaf7;--ink:#2a2420;--soft:#665a50;--line:#d2cabf;--on:#5a4a3e;--onink:#fff;--acc:#a8461a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:450 16px/1.45 Archivo,"Helvetica Neue",Arial,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
@@ -24,9 +23,10 @@ header p{margin:0;font-size:14px;color:var(--soft)}
 #globe{width:116px;height:116px;display:block;cursor:grab;touch-action:none;border-radius:50%}#globe:active{cursor:grabbing}
 #nav span{font-size:13px;font-weight:600;line-height:1.2;padding:3px 8px;border-radius:4px;background:var(--panel)}
 #zoom{display:grid;gap:6px}#zoom button{width:44px;padding:0;font-size:22px;line-height:1;display:grid;place-items:center}
-#tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}#tags [hidden]{display:none!important}#tags span{position:absolute;left:0;top:0;padding:3px 7px;border-radius:4px;background:var(--panel);font-size:13px;font-weight:600;line-height:1.2;text-align:center;white-space:nowrap;will-change:transform}#tags span i{display:block;font-style:normal;font-weight:450;font-size:12px;color:var(--soft)}#tags .set{background:light-dark(#b3261e,#f2b8b5);color:light-dark(#fff,#3b0906)}
-#plans{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%;margin-top:6px}#plans button{display:grid;gap:3px;align-content:center;text-align:left;padding:6px 12px}#plans i{font-style:normal;font-weight:450;font-size:13px;color:var(--soft)}#plans [aria-pressed=true] i{color:inherit}
-#custom{align-self:center;font-size:14px;font-weight:600;padding:0 6px}[hidden]{display:none!important}
+#tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}#tags [hidden]{display:none!important}#tags span{position:absolute;left:0;top:0;padding:3px 7px;border-radius:4px;background:var(--panel);font-size:13px;font-weight:600;line-height:1.2;text-align:center;white-space:nowrap;will-change:transform}#tags span i{display:block;font-style:normal;font-weight:450;font-size:12px;color:var(--soft)}#tags .set{background:#b3261e;color:#fff}
+#picks{display:flex;flex-wrap:wrap;gap:8px 22px;flex:1 1 100%;margin-top:8px}#picks>fieldset>div{display:flex;gap:0}#picks button{display:grid;gap:3px;align-content:center;text-align:left;padding:7px 12px;border-radius:0;margin-left:-1px}#picks button:first-child{border-radius:6px 0 0 6px;margin-left:0}#picks button:last-child{border-radius:0 6px 6px 0}#picks button:hover,#picks button[aria-pressed=true]{z-index:1;position:relative}#picks i{font-style:normal;font-weight:450;font-size:13px;color:var(--soft)}#picks [aria-pressed=true] i{color:inherit}
+#sum{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:15px;margin-top:4px}#sum b{font-weight:700}#reset{min-height:32px;padding:0 10px;font-size:13px}
+[hidden]{display:none!important}
 #views{position:absolute;left:14px;top:14px;display:flex;gap:6px;z-index:2}button:disabled{opacity:.5;cursor:default}
 #flat{position:absolute;inset:0;background:#fff;display:grid;grid-template-rows:minmax(0,1fr) auto}#flat svg{width:100%;height:100%;display:block;padding:8px 8px 0}#flat text{font-family:inherit;text-anchor:middle;fill:#241f1b;paint-order:stroke;stroke:#fffc;stroke-width:.3;stroke-linejoin:round}
 #key{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:center;padding:4px 16px 10px;font-size:13px;color:#4a4540}#key span{display:flex;gap:6px;align-items:center}#key i{width:18px;height:12px}
@@ -39,15 +39,13 @@ legend{padding:0;margin-bottom:5px;font-size:13px;font-weight:600;color:var(--so
 .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
 button{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
 #note{color:var(--ink);flex:1 1 100%;max-width:none;columns:3 34ch;column-gap:28px}#note p{margin:0 0 4px;break-inside:avoid}#note b{font-weight:700}
-#projects{flex-wrap:wrap}#projects label{display:grid;gap:3px;font-size:13px;font-weight:600}
-select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:600 15px/1.2 inherit;font-family:inherit;max-width:100%}select.on{border-color:var(--on);box-shadow:inset 0 0 0 1px var(--on)}
 small a{color:var(--ink)}
 button:hover{border-color:var(--on)}button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--onink)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 small{font-size:13px;color:var(--soft);flex:1 1 100%}
-@media(max-width:600px){#plans{flex-wrap:nowrap;overflow-x:auto}#nav{right:8px;top:8px}#globe{width:96px;height:96px}footer{max-height:46vh;overflow-y:auto;padding:10px 16px 12px;gap:8px 20px}header{padding:10px 16px}small{flex-basis:100%}#projects{display:grid;grid-template-columns:1fr 1fr}#projects select{width:100%}}
+@media(max-width:600px){#picks{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}#picks>fieldset{flex:none;max-width:none}#nav{right:8px;top:8px}#globe{width:96px;height:96px}footer{max-height:46vh;overflow-y:auto;padding:10px 16px 12px;gap:8px 20px}header{padding:10px 16px}small{flex-basis:100%}}
 </style></head><body>
-<header><h1>House model</h1><p id="how"><span class="mouse">Drag to turn, right-drag to move, scroll to zoom. Double-click a spot to center on it.</span><span class="touch">One finger turns, two fingers move and zoom. Double-tap a spot to center on it.</span></p><div id="plans" role="group" aria-label="Plans"></div></header>
+<header><h1>House model</h1><p id="how"><span class="mouse">Drag to turn, right-drag to move, scroll to zoom. Double-click a spot to center on it.</span><span class="touch">One finger turns, two fingers move and zoom. Double-tap a spot to center on it.</span></p><div id="picks"></div><div id="sum" aria-live="polite"><span id="total"></span><button id="reset" type="button">Back to today</button></div></header>
 <main>
 <canvas id="c" tabindex="0" aria-label="3D model of the house. Drag to orbit, arrow keys to pan, plus and minus to zoom."></canvas>
 <div id="tags" aria-hidden="true"></div>
@@ -57,23 +55,27 @@ small{font-size:13px;color:var(--soft);flex:1 1 100%}
 <div id="load" role="status"><span id="msg">Loading the model</span><i><b id="bar"></b></i></div>
 </main>
 <footer>
-<fieldset id="projects-set" class="only3d"><legend>Projects to include</legend><div class="row" id="projects"></div></fieldset>
 <fieldset><legend>Show</legend><div class="row" id="layers"></div></fieldset>
 <fieldset class="only3d"><legend>Sun</legend><div class="row" id="suns"></div></fieldset>
 <small id="note"></small>
 <small>Existing rooms follow a measured floor plan; heights are estimated from photos. Projects are concepts, not engineered; their cabinets and furniture are estimates. </small>
-<small id="files">Download: <a id="pdf" href="floor-plans/all-floor-plans.pdf" download>This floor plan, 8.5 × 11 (PDF)</a> <a id="pdfs" href="floor-plans/all-floor-plans.pdf" download>All 24 combinations (PDF)</a> <a href="remodel-estimate.xlsx" download>Cost estimate (Excel)</a></small>
+<small id="files">Download: <a id="pdf" href="floor-plans/all-floor-plans.pdf" download>This floor plan, 8.5 × 11 (PDF)</a> <a id="pdfs" href="floor-plans/all-floor-plans.pdf" download>All 24 floor plans (PDF)</a> <a href="remodel-estimate.xlsx" download>Cost estimate (Excel)</a></small>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>
 <script>
 {
-const VER='5b5d7437';
-const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=2338398;
+const VER='6ab14cb9';
+const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=2647634;
 const fail=t=>{$('msg').textContent=t;$('bar').parentNode.hidden=true};
 // feet in the model's own frame (x east, y north, z up) to scene metres
 const at=(x,y,z)=>new THREE.Vector3((x-36.5)*FT,z*FT,-(y+21)*FT);
-const HOME=[[125,-82,66],[52,-22,0]];
+const VIEWS={mudroom:[[-15,-30,9],[8,-21,3.5]],front:[[-66,-58,40],[12,-24,0]],back:[[125,-82,66],[52,-22,0]],inside:[[64,-62,66],[38,-15,0]]}, HOME=VIEWS.front;
+// the table of choices: one pick per group. Each choice is a project id, or '' for how it is today
+const PICKS=[['Front',[['','As is','Narrow entry'],['mudroom','Porch mudroom','Lockers, way in from garage'],['front','Front bedrooms','2 new rooms, 1 becomes entry hall']]],
+ ['Back',[['','As is','Old master'],['rear','Master wing','New master and bath, frees a room']]],
+ ['Patio',[['','As is','Open'],['patio','Covered patio','Cook and eat in the rain']]],
+ ['Kitchen',[['','As is','Closed off'],['kitchen','Open kitchen','Walls out, island. Placeholder']]]];
 const LAYERS=['roof','trees','fences','sheds','fixtures','furniture','setbacks','house','yard'], TOGGLES=[['roof','Roof',true],['fixtures','Cabinets and fixtures',true],['furniture','Furniture',true],['setbacks','Setback lines',false]];
 const SUNS=[['Morning',[38,-12,32]],['Afternoon',[-34,28,40]]];
 const PAT={'Shingles EW slopes':1,'Shingles NS slopes':2,'Siding':3,'Fence':4,'Front gate':4,'Shed wall':5,'Stone':6,'River rock':7,'Retaining block':8,'Brick':13,'Lawn':9,'Mulch':10,'Gravel':10,'Leaves green':11,'Leaves maple':11,'Leaves plum':11,'Palm fronds':11,'Stucco':12,'Concrete':12,'Driveway':12,'Asphalt':12};
@@ -150,13 +152,13 @@ const start=()=>{
   ctl.listenToKeyEvents(cv);
   const draw=()=>{dirty=true};
   ctl.addEventListener('change',draw); ctl.addEventListener('start',()=>{tween=null});
-  let clash='',plan=null,view='3d';const pick={},plans=[];const recs=[];
+  let plan=null,links={},hot='',changes=false,lifted=false,view='3d';const pick={},plans=[];const recs=[];
   const groups={}; for(const k of LAYERS){groups[k]=new THREE.Group();scene.add(groups[k])}
   const still=matchMedia('(prefers-reduced-motion: reduce)');
   const fit=()=>{const w=main.clientWidth,h=main.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;
     cam.fov=Math.min(78,Math.max(38,2*Math.atan(Math.tan(31*Math.PI/180)/cam.aspect)*180/Math.PI));cam.updateProjectionMatrix();draw()};
   const ro=new ResizeObserver(fit); ro.observe(main); fit();
-  const pose=()=>{const P=at(...HOME[0]),T=at(...HOME[1]);P.sub(T).multiplyScalar(Math.max(1,Math.min(1.12,.74/cam.aspect))).add(T);return [P,T]};
+  const pose=(h=HOME)=>{const P=at(...h[0]),T=at(...h[1]);P.sub(T).multiplyScalar(Math.max(1,Math.min(1.12,.74/cam.aspect))).add(T);return [P,T]};
   const fly=(P,T,now)=>{const t0=ctl.target.clone(),s0=new THREE.Spherical().setFromVector3(cam.position.clone().sub(t0)),s1=new THREE.Spherical().setFromVector3(P.clone().sub(T));
     let d=s1.theta-s0.theta;d=Math.atan2(Math.sin(d),Math.cos(d));
     const put=e=>{const u=e*e*(3-2*e),s=new THREE.Spherical(s0.radius+(s1.radius-s0.radius)*u,s0.phi+(s1.phi-s0.phi)*u,s0.theta+d*u);ctl.target.lerpVectors(t0,T,u);cam.position.setFromSpherical(s).add(ctl.target);draw()};
@@ -166,29 +168,35 @@ const start=()=>{
   const tags=[],tag=(t,sub,p,set)=>{ // set: 1 setback line, otherwise a function that says whether the room name applies now
     const e=document.createElement('span');e.textContent=t;if(sub){const i=document.createElement('i');i.textContent=sub;e.append(i)}if(set===1)e.className='set';$('tags').append(e);tags.push({e,p,set})};
   const place=()=>{const w=main.clientWidth,h=main.clientHeight,v=new THREE.Vector3(),far=h/(2*Math.tan(cam.fov*Math.PI/360)*cam.position.distanceTo(ctl.target))<24;for(const {e,p,set} of tags){v.copy(p).project(cam);const on=(set===1?groups.setbacks.visible:!groups.roof.visible&&set())&&v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;e.hidden=!on;if(!on)continue;if(e.lastElementChild)e.lastElementChild.hidden=far;e.style.transform=`translate(${((v.x+1)/2*w).toFixed(1)}px,${((1-v.y)/2*h).toFixed(1)}px) translate(-50%,-50%)`}};
-  TOGGLES.forEach(([k,n,on])=>{button('layers',n,on,()=>{show(k,!groups[k].visible);if(k==='roof'&&!groups.roof.visible)above()}).id='show-'+k;if(k==='roof'||k==='setbacks')$('show-'+k).className='only3d';groups[k].visible=on});
+  TOGGLES.forEach(([k,n,on])=>{button('layers',n,on,()=>{show(k,!groups[k].visible);if(k==='roof'){lifted=false;if(!groups.roof.visible)above()}}).id='show-'+k;if(k==='roof'||k==='setbacks')$('show-'+k).className='only3d';groups[k].visible=on});
   // a record is base (maybe cut by a project) or new work. A condition is terms joined by &: 'rear:' (project is on), 'rear:B' (that choice), '!' negates.
   const active=t=>t.split('&').every(s=>{const no=s[0]==='!',[p,v]=s.slice(no).split(':');return no!==(p in pick&&(!v||pick[p]===v))});
   const apply=()=>{for(const r of recs){const gone=r.cut&&r.cut.some(active);
       r.m.visible=(!r.add||active(r.add))&&!gone}
-    // a mix that matches a named plan is that plan
-    const key=o=>Object.keys(o).sort().map(k=>k+':'+o[k]).join();plan=plans.find(p=>key(p.pick)===key(pick))||null;
-    for(const b of document.querySelectorAll('#plans button'))b.setAttribute('aria-pressed',!!plan&&b.value===plan.id);$('custom').hidden=!!plan;
-    $('view-flat').disabled=!plan;$('view-flat').title=plan?'':'Floor plans are drawn for the named plans';history.replaceState(null,'',plan?'#'+plan.id:location.pathname+location.search);
-    if(!plan)view='3d';look();
+    const key=o=>Object.keys(o).sort().join();plan=plans.find(p=>key(p.pick)===key(pick));
+    for(const b of document.querySelectorAll('#picks button'))b.setAttribute('aria-pressed',b.value?b.value in pick:!PICKS[b.dataset.g][1].some(c=>c[0]&&c[0] in pick));
+    history.replaceState(null,'',plan.id==='today'?location.pathname+location.search:'#'+plan.id);$('reset').hidden=plan.id==='today';
+    const tot=SIZE+plan.area,bold=t=>Object.assign(document.createElement('b'),{textContent:t});$('total').replaceChildren(plan.id==='today'?'Today: ':'This mix: ',bold(plan.beds),`, about ${tot.toLocaleString()} sq ft with the garage`+(plan.id==='today'?'. Pick one from each group; any mix works.':plan.area?`, up from ${SIZE.toLocaleString()}`:', same as today'));
+    tint();look();
     // one printable sheet per mix, named by the projects in it
-    $('pdf').href='floor-plans/'+(ORDER.filter(i=>i in pick).join('-')||'today')+'.pdf?v='+VER;$('pdfs').href='floor-plans/all-floor-plans.pdf?v='+VER;
+    $('pdf').href='floor-plans/'+plan.id+'.pdf?v='+VER;$('pdfs').href='floor-plans/all-floor-plans.pdf?v='+VER;
     const note=$('note'),say=(h,t)=>{const p=document.createElement('p'),b=document.createElement('b');b.textContent=h+' ';p.append(b,t);note.append(p)},on=projects.filter(p=>p.id in pick),sq=p=>typeof p.area==='number'?p.area:p.area[pick[p.id]]||0;note.replaceChildren();
-    for(const s of document.querySelectorAll('#projects select')){s.value=pick[s.dataset.id]??'-';s.classList.toggle('on',s.dataset.id in pick)}
     if(!on.length)say('The house today.',`About ${SIZE.toLocaleString()} sq ft with the garage, ${Math.round(SIZE/LOT*100)}% of the lot.`);
     else{for(const p of on)say(p.short+(sq(p)?` adds about ${sq(p)} sq ft.`:' adds no floor area.'),p.notes[pick[p.id]]);
-      if(clash)say('Swapped out.',clash);{const t=SIZE+on.reduce((a,p)=>a+sq(p),0),f=t/LOT*100;say(`Total about ${t.toLocaleString()} sq ft, ${f.toFixed(1)}% of the lot.`,f>35?'That looks over the 35% limit; check with the city.':'The limit looks like 35%, about 3,000 sq ft. Confirm with the city.')}}
+      {const t=SIZE+on.reduce((a,p)=>a+sq(p),0),f=t/LOT*100;say(`Total about ${t.toLocaleString()} sq ft, ${f.toFixed(1)}% of the lot.`,f>35?'That looks over the 35% limit; check with the city.':'The limit looks like 35%, about 3,000 sq ft. Confirm with the city.')}}
     renderer.shadowMap.needsUpdate=true;draw()};
-  const projects=[],ORDER=['front','mudroom','rear','patio','kitchen'];
-  // two choices that need the same spot: keep the one just picked, drop the other
-  const settle=id=>{clash='';for(const p of projects)for(const [q,why] of Object.entries(p.conflicts)){const [o,v]=q.split(':');if(p.id in pick&&pick[o]===v){delete pick[id===p.id?o:p.id];clash=why}}};
-  const choose=p=>{for(const k in pick)delete pick[k];Object.assign(pick,p.pick);clash='';apply()};
-  [['3d','3D'],['flat','Floor plan']].forEach(([k,n])=>{button('views',n,k==='3d',()=>{if(k==='flat'&&!plan)return;view=k;look()}).id='view-'+k});$('view-flat').disabled=true;
+  const projects=[],ORDER=['mudroom','front','rear','patio','kitchen'];
+  // new work in orange: all of it while "Highlight changes" is on, or just the piece picked a moment ago
+  const HOT=new THREE.MeshStandardMaterial({color:0xa82f06,roughness:.95});
+  const tint=()=>{for(const r of recs)r.m.material=r.add&&r.layer!=='furniture'&&!r.mat.endsWith('lass')&&(changes||hot&&r.add.split('&').includes(hot+':'))?HOT:r.own;draw()};
+  const choose=(g,id)=>{for(const [k] of PICKS[g][1])delete pick[k];if(id)pick[id]='';clearTimeout(choose.t);hot=id;apply();
+    if(id)choose.t=setTimeout(()=>{hot='';tint()},2200);if(view!=='3d')return;
+    const side=id==='mudroom'?id:['front','back','back','inside'][g];   // turn to the side that changed; the kitchen needs the roof off
+    if(side==='inside'){if(groups.roof.visible){lifted=true;show('roof',false)}}else if(lifted){lifted=false;show('roof',true)}
+    fly(...pose(VIEWS[side]))};
+  const load=p=>{for(const k in pick)delete pick[k];Object.assign(pick,p);hot='';if(lifted){lifted=false;show('roof',true)}apply()};
+  $('reset').onclick=()=>load({});
+  [['3d','3D'],['flat','Floor plan']].forEach(([k,n])=>{button('views',n,k==='3d',()=>{view=k;look()}).id='view-'+k});
   const look=()=>{const f=view==='flat';$('flat').hidden=!f;$('nav').hidden=$('tags').hidden=$('how').hidden=f;for(const e of document.querySelectorAll('.only3d'))e.hidden=f;for(const k of ['3d','flat'])$('view-'+k).setAttribute('aria-pressed',view===k);if(f)sheet(plan);draw()};
   const INKS=[['area','#f6cf9f','New space'],['patio','#d7dfe3','Covered patio'],['thing','#f1ede6'],['furniture','#efe6d8'],['fixtures','#dfe6e8'],['door','#8d867e'],['wall','#4a4540','Existing wall'],['post','#8d867e'],['wallNew','#b4501c','New wall'],['postNew','#b4501c'],['glass','#4f9cc7','Window or glass door']];
   const sheet=p=>{if($('flat').dataset.id===p.id)return;$('flat').dataset.id=p.id;const N='http://www.w3.org/2000/svg',el=(n,a,to,t)=>{const e=document.createElementNS(N,n);for(const k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;to.append(e);return e},svg=document.createElementNS(N,'svg');
@@ -201,6 +209,7 @@ const start=()=>{
     const key=document.createElement('div');key.id='key';for(const [k,c,t] of INKS)if(t&&p.shapes[k]){const a=document.createElement('span'),i=document.createElement('i');i.style.background=c;a.append(i,t);key.append(a)}
     $('flat').replaceChildren(svg,key)};
   const setSun=i=>{sun.position.set(...[0,2,1].map(a=>SUNS[i][1][a])).multiplyScalar(1.1);sun.target.position.set(0,0,0);renderer.shadowMap.needsUpdate=true;[...$('suns').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));draw()};
+  button('layers','Highlight changes',false,b=>{changes=!changes;b.setAttribute('aria-pressed',changes);tint()}).className='only3d';
   SUNS.forEach(([n],i)=>{button('suns',n,false,()=>setSun(i)).id='sun-'+i}); setSun(1);
   const zoom=f=>{const o=cam.position.clone().sub(ctl.target);o.setLength(Math.min(ctl.maxDistance,Math.max(ctl.minDistance,o.length()*f)));fly(ctl.target.clone().add(o),ctl.target.clone())};
   $('zin').onclick=()=>zoom(.7);$('zout').onclick=()=>zoom(1.4);$('home').onclick=()=>fly(...pose());
@@ -232,21 +241,20 @@ const start=()=>{
   gc.addEventListener('pointermove',e=>{if(!grab){gc.style.cursor=hit(e)?'pointer':'';return}const dx=e.clientX-grab.x,dy=e.clientY-grab.y;grab.far+=Math.abs(dx)+Math.abs(dy);grab.x=e.clientX;grab.y=e.clientY;if(grab.far>4)turn(dx*.022,dy*.022)});
   gc.addEventListener('pointerup',e=>{const h=grab&&grab.far<=4&&hit(e);grab=null;if(h)face(h[2])});gc.addEventListener('pointercancel',()=>{grab=null});
   gc.addEventListener('keydown',e=>{const d={ArrowLeft:[-.2,0],ArrowRight:[.2,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key];if(d){e.preventDefault();turn(...d)}});
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
   const loop=()=>{requestAnimationFrame(loop);if(tween){const e=Math.min(1,(performance.now()-tween.t)/900),f=tween;f.put(e);if(e===1&&tween===f)tween=null}
     const q=ctl.target.clone();ctl.target.clamp(bound.min,bound.max);cam.position.add(ctl.target.clone().sub(q));ctl.update();if(dirty){dirty=false;renderer.render(scene,cam);place();globe()}};
   loop();
   const bytes=s=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer};
   const build=list=>{for(const r of list){
-    if(r.layer==='labels'){projects.push(...r.projects.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id)));plans.push(...r.plans);
-      for(const p of plans){const b=button('plans',p.name,false,()=>choose(p)),i=document.createElement('i');i.textContent=p.beds;b.append(i);b.value=p.id}
-      $('plans').append(Object.assign(document.createElement('span'),{id:'custom',textContent:'Custom mix',hidden:true}));
-      const named=()=>plans.find(p=>'#'+p.id===location.hash);addEventListener('hashchange',()=>{const p=named();if(p&&p!==plan)choose(p)});Object.assign(pick,(named()||plans.find(p=>p.default)).pick);
+    if(r.layer==='labels'){projects.push(...r.projects.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id)));plans.push(...r.plans);links=r.links;
+      PICKS.forEach(([n,L],g)=>{const f=document.createElement('fieldset'),l=document.createElement('legend'),d=document.createElement('div');d.id='g'+g;l.textContent=n;f.append(l,d);$('picks').append(f);
+        for(const [id,t,sub] of L){const b=button('g'+g,t,false,()=>choose(g,id)),i=document.createElement('i');i.textContent=sub;b.append(i);b.value=id;b.dataset.g=g}});
+      const named=()=>{const h=location.hash.slice(1);return plans.find(p=>p.id===h)?.pick||links[h]};addEventListener('hashchange',()=>{const p=named();if(p)load(p)});Object.assign(pick,named()||{});
       const drops=projects.flatMap(p=>p.drop);for(const [n,x,y,s] of r.rooms){const d=drops.filter(q=>q[0]===n);tag(n,s,at(x,y,3),()=>!d.some(q=>active(q[1])))}for(const p of projects)for(const [n,x,y,s,q] of p.rooms)tag(n,s,at(x,y,3),()=>active(q));
-      for(const p of projects){const l=document.createElement('label'),s=document.createElement('select'),v=Object.entries(p.variants);s.dataset.id=p.id;s.id='pick-'+p.id;for(const [k,n] of [['-','Leave as is'],...(v.length?v:[['','Include']])])s.append(new Option(n,k));s.onchange=()=>{if(s.value==='-')delete pick[p.id];else pick[p.id]=s.value;settle(p.id);apply()};l.append(p.short,s);$('projects').append(l)}for(const [n,a,v] of r.setbacks)tag(n,'',a==='x'?at(v,v<0?-34:-12,0):at(n[1]==='0'?-14:-21,v,0),1);continue}
+      for(const [n,a,v] of r.setbacks)tag(n,'',a==='x'?at(v,v<0?-34:-12,0):at(n[1]==='0'?-14:-21,v,0),1);continue}
     const p=Float32Array.from(new Int16Array(bytes(r.pos)),v=>v/1000);let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(bytes(r.idx)),1));
     if(!r.mat.startsWith('Leaves'))g=g.toNonIndexed();g.computeVertexNormals();
-    const m=new THREE.Mesh(g,material(r));m.castShadow=!r.mat.endsWith('lass');m.receiveShadow=true;(groups[r.layer]||groups.house).add(m);recs.push({m,own:m.material,add:r.add,cut:r.cut,layer:r.layer})}
+    const m=new THREE.Mesh(g,material(r));m.castShadow=!r.mat.endsWith('lass');m.receiveShadow=true;(groups[r.layer]||groups.house).add(m);recs.push({m,own:m.material,add:r.add,cut:r.cut,layer:r.layer,mat:r.mat})}
     apply();
     renderer.shadowMap.needsUpdate=true;draw()};
   (async()=>{try{

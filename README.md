@@ -1,6 +1,6 @@
 # House viewer
 
-A 3D model for comparing a house as it is today with remodel ideas. Pick today, one of three building phases, or a plan that builds the back first, switch between 3D and the floor plan, or mix your own from the lists below the model. Each plan has its own link.
+A 3D model for comparing a house as it is today with remodel ideas. It opens on the house today. Pick one option each for the front, back, patio and kitchen; that makes 24 mixes. The model turns to show what you picked and colors it orange for a moment. Switch between 3D and the floor plan. Each mix has its own link.
 
 The ideas are concepts, not engineered plans.
 
