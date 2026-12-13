@@ -25,6 +25,11 @@ header p{margin:0;font-size:14px;color:var(--soft)}
 #nav span{font-size:13px;font-weight:600;line-height:1.2;padding:3px 8px;border-radius:4px;background:var(--panel)}
 #zoom{display:grid;gap:6px}#zoom button{width:44px;padding:0;font-size:22px;line-height:1;display:grid;place-items:center}
 #tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}#tags [hidden]{display:none!important}#tags span{position:absolute;left:0;top:0;padding:3px 7px;border-radius:4px;background:var(--panel);font-size:13px;font-weight:600;line-height:1.2;text-align:center;white-space:nowrap;will-change:transform}#tags span i{display:block;font-style:normal;font-weight:450;font-size:12px;color:var(--soft)}#tags .set{background:light-dark(#b3261e,#f2b8b5);color:light-dark(#fff,#3b0906)}
+#plans{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%;margin-top:6px}#plans button{display:grid;gap:3px;align-content:center;text-align:left;padding:6px 12px}#plans i{font-style:normal;font-weight:450;font-size:13px;color:var(--soft)}#plans [aria-pressed=true] i{color:inherit}
+#custom{align-self:center;font-size:14px;font-weight:600;padding:0 6px}[hidden]{display:none!important}
+#views{position:absolute;left:14px;top:14px;display:flex;gap:6px;z-index:2}button:disabled{opacity:.5;cursor:default}
+#flat{position:absolute;inset:0;background:#fff;display:grid;grid-template-rows:minmax(0,1fr) auto}#flat svg{width:100%;height:100%;display:block;padding:8px 8px 0}#flat text{font-family:inherit;text-anchor:middle;fill:#241f1b;paint-order:stroke;stroke:#fffc;stroke-width:.3;stroke-linejoin:round}
+#key{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:center;padding:4px 16px 10px;font-size:13px;color:#4a4540}#key span{display:flex;gap:6px;align-items:center}#key i{width:18px;height:12px}
 #load{position:absolute;inset:auto 20px 24px;max-width:320px;font-size:14px}
 #load i{display:block;height:6px;margin-top:8px;background:var(--line)}#load b{display:block;height:100%;width:0;background:var(--acc)}
 footer{background:var(--panel);padding:12px 20px 14px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:end;max-height:50vh;overflow-y:auto}
@@ -35,39 +40,39 @@ button{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);bor
 #note{color:var(--ink);flex:1 1 100%;max-width:none;columns:3 34ch;column-gap:28px}#note p{margin:0 0 4px;break-inside:avoid}#note b{font-weight:700}
 #projects{flex-wrap:wrap}#projects label{display:grid;gap:3px;font-size:13px;font-weight:600}
 select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:600 15px/1.2 inherit;font-family:inherit;max-width:100%}select.on{border-color:var(--on);box-shadow:inset 0 0 0 1px var(--on)}
-.get{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;color:var(--ink);font-weight:600;font-size:15px;line-height:1.2}.get:hover{border-color:var(--on)}
+small a{color:var(--ink)}
 button:hover{border-color:var(--on)}button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--onink)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-small{font-size:13px;color:var(--soft);flex:1 1 220px;max-width:52ch}
-@media(max-width:600px){#nav{right:8px;top:8px}#globe{width:96px;height:96px}footer{max-height:46vh;overflow-y:auto;padding:10px 16px 12px;gap:8px 20px}header{padding:10px 16px}small{flex-basis:100%}#projects{display:grid;grid-template-columns:1fr 1fr}#projects select{width:100%}}
+small{font-size:13px;color:var(--soft);flex:1 1 100%}
+@media(max-width:600px){#plans{flex-wrap:nowrap;overflow-x:auto}#nav{right:8px;top:8px}#globe{width:96px;height:96px}footer{max-height:46vh;overflow-y:auto;padding:10px 16px 12px;gap:8px 20px}header{padding:10px 16px}small{flex-basis:100%}#projects{display:grid;grid-template-columns:1fr 1fr}#projects select{width:100%}}
 </style></head><body>
-<header><h1>House model</h1><p><span class="mouse">Drag to turn, right-drag to move, scroll to zoom. Double-click a spot to center on it.</span><span class="touch">One finger turns, two fingers move and zoom. Double-tap a spot to center on it.</span></p></header>
+<header><h1>House model</h1><p id="how"><span class="mouse">Drag to turn, right-drag to move, scroll to zoom. Double-click a spot to center on it.</span><span class="touch">One finger turns, two fingers move and zoom. Double-tap a spot to center on it.</span></p><div id="plans" role="group" aria-label="Plans"></div></header>
 <main>
 <canvas id="c" tabindex="0" aria-label="3D model of the house. Drag to orbit, arrow keys to pan, plus and minus to zoom."></canvas>
 <div id="tags" aria-hidden="true"></div>
+<div id="flat" hidden></div>
+<div id="views" role="group" aria-label="View"></div>
 <div id="nav"><canvas id="globe" tabindex="0" role="application" aria-label="Turn the view. Drag, or use the arrow keys. Click a letter to look from that side."></canvas><span>Drag to turn</span><div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="home" aria-label="Reset the view" title="Reset the view"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 10 10 3l7.5 7M5 8.5V17h10V8.5"/></svg></button></div></div>
 <div id="load" role="status"><span id="msg">Loading the model</span><i><b id="bar"></b></i></div>
 </main>
 <footer>
-<fieldset><legend>House</legend><div class="row" id="stages"></div></fieldset>
-<fieldset id="projects-set"><legend>Projects to include</legend><div class="row" id="projects"></div></fieldset>
-<fieldset><legend>Show</legend><div class="row" id="layers"></div></fieldset>
-<fieldset><legend>Sun</legend><div class="row" id="suns"></div></fieldset>
-<fieldset id="costs"><legend>Costs</legend><a class="get" href="remodel-estimate.xlsx" download>Download the cost estimate (Excel)</a></fieldset>
+<fieldset id="projects-set" class="only3d"><legend>Projects to include</legend><div class="row" id="projects"></div></fieldset>
+<fieldset class="only3d"><legend>Show</legend><div class="row" id="layers"></div></fieldset>
+<fieldset class="only3d"><legend>Sun</legend><div class="row" id="suns"></div></fieldset>
 <small id="note"></small>
-<small>Existing rooms follow a measured floor plan; heights are estimated from photos. Projects are concepts, not engineered.</small>
+<small>Existing rooms follow a measured floor plan; heights are estimated from photos. Projects are concepts, not engineered. <a href="remodel-estimate.xlsx" download>Cost estimate (Excel)</a></small>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>
 <script>
 {
-const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=2017230;
+const VER='7c2c9a34';
+const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=2107986;
 const fail=t=>{$('msg').textContent=t;$('bar').parentNode.hidden=true};
 // feet in the model's own frame (x east, y north, z up) to scene metres
 const at=(x,y,z)=>new THREE.Vector3((x-36.5)*FT,z*FT,-(y+21)*FT);
 const HOME=[[125,-82,66],[52,-22,0]];
 const LAYERS=['roof','trees','fences','sheds','furniture','setbacks','house','yard'], TOGGLES=[['roof','Roof',true],['setbacks','Setback lines',false]];
-const STAGES=[['was','Existing'],['new','Proposed']];
 const SUNS=[['Morning',[38,-12,32]],['Afternoon',[-34,28,40]]];
 const PAT={'Shingles EW slopes':1,'Shingles NS slopes':2,'Siding':3,'Fence':4,'Front gate':4,'Shed wall':5,'Stone':6,'River rock':7,'Retaining block':8,'Lawn':9,'Mulch':10,'Gravel':10,'Leaves green':11,'Leaves maple':11,'Leaves plum':11,'Palm fronds':11,'Stucco':12,'Concrete':12,'Driveway':12,'Asphalt':12};
 const GL=`
@@ -140,7 +145,7 @@ const start=()=>{
   ctl.listenToKeyEvents(cv);
   const draw=()=>{dirty=true};
   ctl.addEventListener('change',draw); ctl.addEventListener('start',()=>{tween=null});
-  let stage='new',clash='';const pick={rear:'B',patio:'A'};const recs=[];
+  let clash='',plan=null,view='3d';const pick={},plans=[];const recs=[];
   const groups={}; for(const k of LAYERS){groups[k]=new THREE.Group();scene.add(groups[k])}
   const still=matchMedia('(prefers-reduced-motion: reduce)');
   const fit=()=>{const w=main.clientWidth,h=main.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;
@@ -160,19 +165,34 @@ const start=()=>{
   // a record is base (maybe cut by a project) or new work. A condition is terms joined by &: 'rear:' (project is on), 'rear:B' (that choice), '!' negates.
   const active=t=>t.split('&').every(s=>{const no=s[0]==='!',[p,v]=s.slice(no).split(':');return no!==(p in pick&&(!v||pick[p]===v))});
   const apply=()=>{for(const r of recs){const gone=r.cut&&r.cut.some(active);
-      r.m.visible=r.add?stage==='new'&&active(r.add)&&!gone:stage!=='new'||!gone;}
-    const press=(box,k)=>[...$(box).children].forEach(b=>b.setAttribute('aria-pressed',b.value===k));
-    press('stages',stage);
+      r.m.visible=(!r.add||active(r.add))&&!gone}
+    // a mix that matches a named plan is that plan
+    const key=o=>Object.keys(o).sort().map(k=>k+':'+o[k]).join();plan=plans.find(p=>key(p.pick)===key(pick))||null;
+    for(const b of document.querySelectorAll('#plans button'))b.setAttribute('aria-pressed',!!plan&&b.value===plan.id);$('custom').hidden=!!plan;
+    $('view-flat').disabled=!plan;$('view-flat').title=plan?'':'Floor plans are drawn for the named plans';history.replaceState(null,'',plan?'#'+plan.id:location.pathname+location.search);
+    if(!plan)view='3d';look();
     const note=$('note'),say=(h,t)=>{const p=document.createElement('p'),b=document.createElement('b');b.textContent=h+' ';p.append(b,t);note.append(p)},on=projects.filter(p=>p.id in pick),sq=p=>typeof p.area==='number'?p.area:p.area[pick[p.id]]||0;note.replaceChildren();
     for(const s of document.querySelectorAll('#projects select')){s.value=pick[s.dataset.id]??'-';s.classList.toggle('on',s.dataset.id in pick)}
-    if(stage==='was')say('The house today.',`About ${SIZE.toLocaleString()} sq ft with the garage, ${Math.round(SIZE/LOT*100)}% of the lot.`);else if(!on.length)say('No projects picked.','Choose one above to see it.');
+    if(!on.length)say('The house today.',`About ${SIZE.toLocaleString()} sq ft with the garage, ${Math.round(SIZE/LOT*100)}% of the lot.`);
     else{for(const p of on)say(p.short+(sq(p)?` adds about ${sq(p)} sq ft.`:' adds no floor area.'),p.notes[pick[p.id]]);
       if(clash)say('Swapped out.',clash);{const t=SIZE+on.reduce((a,p)=>a+sq(p),0),f=t/LOT*100;say(`Total about ${t.toLocaleString()} sq ft, ${f.toFixed(1)}% of the lot.`,f>35?'That looks over the 35% limit; check with the city.':'The limit looks like 35%, about 3,000 sq ft. Confirm with the city.')}}
     renderer.shadowMap.needsUpdate=true;draw()};
   const projects=[];
   // two choices that need the same spot: keep the one just picked, drop the other
   const settle=id=>{clash='';for(const p of projects)for(const [q,why] of Object.entries(p.conflicts)){const [o,v]=q.split(':');if(p.id in pick&&pick[o]===v){delete pick[id===p.id?o:p.id];clash=why}}};
-  STAGES.forEach(([k,n])=>{const b=button('stages',n,false,()=>{stage=k;apply()});b.value=k;b.id='stage-'+k});
+  const choose=p=>{for(const k in pick)delete pick[k];Object.assign(pick,p.pick);clash='';apply()};
+  [['3d','3D'],['flat','Floor plan']].forEach(([k,n])=>{button('views',n,k==='3d',()=>{if(k==='flat'&&!plan)return;view=k;look()}).id='view-'+k});$('view-flat').disabled=true;
+  const look=()=>{const f=view==='flat';$('flat').hidden=!f;$('nav').hidden=$('tags').hidden=$('how').hidden=f;for(const e of document.querySelectorAll('.only3d'))e.hidden=f;for(const k of ['3d','flat'])$('view-'+k).setAttribute('aria-pressed',view===k);if(f)sheet(plan);draw()};
+  const INKS=[['area','#f6cf9f','New space'],['patio','#d7dfe3','Covered patio'],['thing','#f1ede6'],['door','#8d867e'],['wall','#4a4540','Existing wall'],['post','#8d867e'],['wallNew','#b4501c','New wall'],['postNew','#b4501c'],['glass','#4f9cc7','Window or glass door']];
+  const sheet=p=>{if($('flat').dataset.id===p.id)return;$('flat').dataset.id=p.id;const N='http://www.w3.org/2000/svg',el=(n,a,to,t)=>{const e=document.createElementNS(N,n);for(const k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;to.append(e);return e},svg=document.createElementNS(N,'svg');
+    svg.setAttribute('viewBox','-10 -1 79 49');svg.setAttribute('role','img');svg.setAttribute('aria-label',`Floor plan, ${p.name}: `+p.rooms.map(r=>r[0]+(r[3]?' '+r[3]:'')).join(', '));
+    el('path',{d:p.base,fill:'#f7f4ef'},svg);
+    for(const [k,c] of INKS)if(p.shapes[k]){if(k==='glass')el('path',{d:p.shapes[k],fill:'#fff',stroke:'#fff','stroke-width':.5},svg);el('path',{d:p.shapes[k],fill:c,stroke:k==='thing'?'#b9b1a6':c,'stroke-width':k==='glass'?.2:.06},svg)}
+    for(const [n,x,y,s] of p.rooms){const w=s?parseInt(s)+(+(s.match(/^\d+'(\d+)/)?.[1]||0))/12:99,L=n.length*.68>w-.5?n.split(/[ ](?=[^ ]*$)/):[n],D=s&&s.length*.52>w-.4?s.split(' × ').map((t,i)=>i?t:t+' ×'):s?[s]:[],h=L.length*1.4+D.length*1.2;let v=y-h/2+1.1;for(const t of L){el('text',{x,y:v,'font-size':1.3,'font-weight':700},svg,t);v+=1.35}for(const t of D){el('text',{x,y:v-.15,'font-size':1.08},svg,t);v+=1.15}}
+    const st=el('text',{'font-size':1,transform:'translate(-8.6 0) rotate(-90)',x:-22,y:0},svg,'Street');st.style.fill='#665a50';
+    const na=el('g',{transform:'translate(66 1.6)',fill:'#4a4540'},svg);el('path',{d:'M0-1.6L.8.6L0 .1L-.8.6Z'},na);el('text',{y:1.9,'font-size':1,'font-weight':700},na,'N');
+    const key=document.createElement('div');key.id='key';for(const [k,c,t] of INKS)if(t&&p.shapes[k]){const a=document.createElement('span'),i=document.createElement('i');i.style.background=c;a.append(i,t);key.append(a)}
+    $('flat').replaceChildren(svg,key)};
   const setSun=i=>{sun.position.set(...[0,2,1].map(a=>SUNS[i][1][a])).multiplyScalar(1.1);sun.target.position.set(0,0,0);renderer.shadowMap.needsUpdate=true;[...$('suns').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));draw()};
   SUNS.forEach(([n],i)=>{button('suns',n,false,()=>setSun(i)).id='sun-'+i}); setSun(1);
   const zoom=f=>{const o=cam.position.clone().sub(ctl.target);o.setLength(Math.min(ctl.maxDistance,Math.max(ctl.minDistance,o.length()*f)));fly(ctl.target.clone().add(o),ctl.target.clone())};
@@ -211,15 +231,19 @@ const start=()=>{
   loop();
   const bytes=s=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer};
   const build=list=>{for(const r of list){
-    if(r.layer==='labels'){projects.push(...r.projects);const drops=projects.flatMap(p=>p.drop);for(const [n,x,y,s] of r.rooms){const d=drops.filter(q=>q[0]===n);tag(n,s,at(x,y,3),()=>stage!=='new'||!d.some(q=>active(q[1])))}for(const p of projects)for(const [n,x,y,s,q] of p.rooms)tag(n,s,at(x,y,3),()=>stage==='new'&&active(q));
-      for(const p of ['rear','patio','front','kitchen','garage'].map(i=>projects.find(p=>p.id===i)).filter(Boolean)){const l=document.createElement('label'),s=document.createElement('select'),v=Object.entries(p.variants);s.dataset.id=p.id;s.id='pick-'+p.id;for(const [k,n] of [['-','Leave as is'],...(v.length?v:[['','Include']])])s.append(new Option(n,k));s.onchange=()=>{if(s.value==='-')delete pick[p.id];else pick[p.id]=s.value;settle(p.id);if(stage==='was')stage='new';apply()};l.append(p.short,s);$('projects').append(l)}for(const [n,a,v] of r.setbacks)tag(n,'',a==='x'?at(v,v<0?-34:-12,0):at(n[1]==='0'?-14:-21,v,0),1);continue}
+    if(r.layer==='labels'){projects.push(...r.projects);plans.push(...r.plans);
+      for(const p of plans){const b=button('plans',p.name,false,()=>choose(p)),i=document.createElement('i');i.textContent=p.beds;b.append(i);b.value=p.id}
+      $('plans').append(Object.assign(document.createElement('span'),{id:'custom',textContent:'Custom mix',hidden:true}));
+      const named=()=>plans.find(p=>'#'+p.id===location.hash);addEventListener('hashchange',()=>{const p=named();if(p&&p!==plan)choose(p)});Object.assign(pick,(named()||plans.find(p=>p.default)).pick);
+      const drops=projects.flatMap(p=>p.drop);for(const [n,x,y,s] of r.rooms){const d=drops.filter(q=>q[0]===n);tag(n,s,at(x,y,3),()=>!d.some(q=>active(q[1])))}for(const p of projects)for(const [n,x,y,s,q] of p.rooms)tag(n,s,at(x,y,3),()=>active(q));
+      for(const p of ['rear','patio','front','kitchen','garage'].map(i=>projects.find(p=>p.id===i)).filter(Boolean)){const l=document.createElement('label'),s=document.createElement('select'),v=Object.entries(p.variants);s.dataset.id=p.id;s.id='pick-'+p.id;for(const [k,n] of [['-','Leave as is'],...(v.length?v:[['','Include']])])s.append(new Option(n,k));s.onchange=()=>{if(s.value==='-')delete pick[p.id];else pick[p.id]=s.value;settle(p.id);apply()};l.append(p.short,s);$('projects').append(l)}for(const [n,a,v] of r.setbacks)tag(n,'',a==='x'?at(v,v<0?-34:-12,0):at(n[1]==='0'?-14:-21,v,0),1);continue}
     const p=Float32Array.from(new Int16Array(bytes(r.pos)),v=>v/1000);let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(bytes(r.idx)),1));
     if(!r.mat.startsWith('Leaves'))g=g.toNonIndexed();g.computeVertexNormals();
     const m=new THREE.Mesh(g,material(r));m.castShadow=r.mat!=='Glass';m.receiveShadow=true;(groups[r.layer]||groups.house).add(m);recs.push({m,own:m.material,add:r.add,cut:r.cut,layer:r.layer})}
     apply();
     renderer.shadowMap.needsUpdate=true;draw()};
   (async()=>{try{
-    const res=await fetch('model.json');if(!res.ok)throw new Error(res.status);let list;
+    const res=await fetch('model.json?v='+VER);if(!res.ok)throw new Error(res.status);let list;
     if(res.body){const rd=res.body.getReader(),parts=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('bar').style.width=Math.min(100,n/BYTES*100)+'%'}list=JSON.parse(await new Blob(parts).text())}else list=await res.json();
     build(list);$('load').hidden=true;
   }catch(e){console.error(e);fail("The model didn't load. Check your connection and reload the page.")}})();

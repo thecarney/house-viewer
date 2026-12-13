@@ -1,6 +1,6 @@
 # House viewer
 
-A 3D model for comparing a house as it is today with remodel ideas. Pick the projects to include, switch between Existing and Proposed, and drag the model or the globe to look around.
+A 3D model for comparing a house as it is today with remodel ideas. Pick one of the nine plans, switch between 3D and the floor plan, or mix your own from the lists below the model. Each plan has its own link.
 
 The ideas are concepts, not engineered plans.
 
