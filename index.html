@@ -57,24 +57,24 @@ small{font-size:13px;color:var(--soft);flex:1 1 100%}
 </main>
 <footer>
 <fieldset id="projects-set" class="only3d"><legend>Projects to include</legend><div class="row" id="projects"></div></fieldset>
-<fieldset class="only3d"><legend>Show</legend><div class="row" id="layers"></div></fieldset>
+<fieldset><legend>Show</legend><div class="row" id="layers"></div></fieldset>
 <fieldset class="only3d"><legend>Sun</legend><div class="row" id="suns"></div></fieldset>
 <small id="note"></small>
-<small>Existing rooms follow a measured floor plan; heights are estimated from photos. Projects are concepts, not engineered. <a href="remodel-estimate.xlsx" download>Cost estimate (Excel)</a></small>
+<small>Existing rooms follow a measured floor plan; heights are estimated from photos. Projects are concepts, not engineered; their cabinets and furniture are estimates. <a href="remodel-estimate.xlsx" download>Cost estimate (Excel)</a></small>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>
 <script>
 {
-const VER='7c2c9a34';
-const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=2107986;
+const VER='31a9249b';
+const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=2248874;
 const fail=t=>{$('msg').textContent=t;$('bar').parentNode.hidden=true};
 // feet in the model's own frame (x east, y north, z up) to scene metres
 const at=(x,y,z)=>new THREE.Vector3((x-36.5)*FT,z*FT,-(y+21)*FT);
 const HOME=[[125,-82,66],[52,-22,0]];
-const LAYERS=['roof','trees','fences','sheds','furniture','setbacks','house','yard'], TOGGLES=[['roof','Roof',true],['setbacks','Setback lines',false]];
+const LAYERS=['roof','trees','fences','sheds','fixtures','furniture','setbacks','house','yard'], TOGGLES=[['roof','Roof',true],['fixtures','Cabinets and fixtures',true],['furniture','Furniture',true],['setbacks','Setback lines',false]];
 const SUNS=[['Morning',[38,-12,32]],['Afternoon',[-34,28,40]]];
-const PAT={'Shingles EW slopes':1,'Shingles NS slopes':2,'Siding':3,'Fence':4,'Front gate':4,'Shed wall':5,'Stone':6,'River rock':7,'Retaining block':8,'Lawn':9,'Mulch':10,'Gravel':10,'Leaves green':11,'Leaves maple':11,'Leaves plum':11,'Palm fronds':11,'Stucco':12,'Concrete':12,'Driveway':12,'Asphalt':12};
+const PAT={'Shingles EW slopes':1,'Shingles NS slopes':2,'Siding':3,'Fence':4,'Front gate':4,'Shed wall':5,'Stone':6,'River rock':7,'Retaining block':8,'Brick':13,'Lawn':9,'Mulch':10,'Gravel':10,'Leaves green':11,'Leaves maple':11,'Leaves plum':11,'Palm fronds':11,'Stucco':12,'Concrete':12,'Driveway':12,'Asphalt':12};
 const GL=`
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 vec2 h2(vec2 p){float n=h1(p);return vec2(n,h1(p+n*7.1+3.3));}
@@ -90,6 +90,7 @@ vec3 stone(vec2 p,vec3 c){vec2 g=floor(p),f=fract(p),mr,id;float m=9.;for(int j=
 function material(r){
   const m=new THREE.MeshStandardMaterial({roughness:.92,metalness:0}); m.color.setRGB(...r.rgb);
   if(r.mat==='Glass'){m.roughness=.08;m.metalness=.25;m.color.setRGB(.05,.065,.075);m.envMap=env;m.envMapIntensity=1.1;return m}
+  if(r.mat==='Clear glass'){m.roughness=.1;m.transparent=true;m.opacity=.3;m.depthWrite=false;return m}
   if(r.mat==='Palm fronds')m.side=THREE.DoubleSide;
   const k=PAT[r.mat]; if(!k)return m;
   m.defines={...m.defines,PAT:k}; m.customProgramCacheKey=()=>'p'+k;
@@ -113,6 +114,8 @@ c=stone(uv*3.4,c*1.15);
 c=stone(uv*8.,c*1.5);
 #elif PAT==8
 c=brick(wall,vec2(.4,.17),c,.35);
+#elif PAT==13
+c=brick(uv,vec2(.2,.068),c,.5);
 #elif PAT==9
 c*=.72+.3*vn(uv*1.3)+.28*mix(.5,vn(uv*26.),keep(uv*26.));
 #elif PAT==10
@@ -157,11 +160,11 @@ const start=()=>{
     const put=e=>{const u=e*e*(3-2*e),s=new THREE.Spherical(s0.radius+(s1.radius-s0.radius)*u,s0.phi+(s1.phi-s0.phi)*u,s0.theta+d*u);ctl.target.lerpVectors(t0,T,u);cam.position.setFromSpherical(s).add(ctl.target);draw()};
     if(now||still.matches){tween=null;put(1)}else tween={t:performance.now(),put}};
   const button=(box,text,on,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.setAttribute('aria-pressed',on);b.onclick=()=>fn(b);$(box).append(b);return b};
-  const show=(k,v)=>{groups[k].visible=v;$('show-'+k).setAttribute('aria-pressed',v);renderer.shadowMap.needsUpdate=true;draw()};
+  const show=(k,v)=>{groups[k].visible=v;for(const g of document.querySelectorAll('#flat .'+k))g.style.display=v?'':'none';$('show-'+k).setAttribute('aria-pressed',v);renderer.shadowMap.needsUpdate=true;draw()};
   const tags=[],tag=(t,sub,p,set)=>{ // set: 1 setback line, otherwise a function that says whether the room name applies now
     const e=document.createElement('span');e.textContent=t;if(sub){const i=document.createElement('i');i.textContent=sub;e.append(i)}if(set===1)e.className='set';$('tags').append(e);tags.push({e,p,set})};
   const place=()=>{const w=main.clientWidth,h=main.clientHeight,v=new THREE.Vector3(),far=h/(2*Math.tan(cam.fov*Math.PI/360)*cam.position.distanceTo(ctl.target))<24;for(const {e,p,set} of tags){v.copy(p).project(cam);const on=(set===1?groups.setbacks.visible:!groups.roof.visible&&set())&&v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;e.hidden=!on;if(!on)continue;if(e.lastElementChild)e.lastElementChild.hidden=far;e.style.transform=`translate(${((v.x+1)/2*w).toFixed(1)}px,${((1-v.y)/2*h).toFixed(1)}px) translate(-50%,-50%)`}};
-  TOGGLES.forEach(([k,n,on])=>{button('layers',n,on,()=>{show(k,!groups[k].visible);if(k==='roof'&&!groups.roof.visible)above()}).id='show-'+k;groups[k].visible=on});
+  TOGGLES.forEach(([k,n,on])=>{button('layers',n,on,()=>{show(k,!groups[k].visible);if(k==='roof'&&!groups.roof.visible)above()}).id='show-'+k;if(k==='roof'||k==='setbacks')$('show-'+k).className='only3d';groups[k].visible=on});
   // a record is base (maybe cut by a project) or new work. A condition is terms joined by &: 'rear:' (project is on), 'rear:B' (that choice), '!' negates.
   const active=t=>t.split('&').every(s=>{const no=s[0]==='!',[p,v]=s.slice(no).split(':');return no!==(p in pick&&(!v||pick[p]===v))});
   const apply=()=>{for(const r of recs){const gone=r.cut&&r.cut.some(active);
@@ -183,14 +186,14 @@ const start=()=>{
   const choose=p=>{for(const k in pick)delete pick[k];Object.assign(pick,p.pick);clash='';apply()};
   [['3d','3D'],['flat','Floor plan']].forEach(([k,n])=>{button('views',n,k==='3d',()=>{if(k==='flat'&&!plan)return;view=k;look()}).id='view-'+k});$('view-flat').disabled=true;
   const look=()=>{const f=view==='flat';$('flat').hidden=!f;$('nav').hidden=$('tags').hidden=$('how').hidden=f;for(const e of document.querySelectorAll('.only3d'))e.hidden=f;for(const k of ['3d','flat'])$('view-'+k).setAttribute('aria-pressed',view===k);if(f)sheet(plan);draw()};
-  const INKS=[['area','#f6cf9f','New space'],['patio','#d7dfe3','Covered patio'],['thing','#f1ede6'],['door','#8d867e'],['wall','#4a4540','Existing wall'],['post','#8d867e'],['wallNew','#b4501c','New wall'],['postNew','#b4501c'],['glass','#4f9cc7','Window or glass door']];
+  const INKS=[['area','#f6cf9f','New space'],['patio','#d7dfe3','Covered patio'],['thing','#f1ede6'],['furniture','#efe6d8'],['fixtures','#dfe6e8'],['door','#8d867e'],['wall','#4a4540','Existing wall'],['post','#8d867e'],['wallNew','#b4501c','New wall'],['postNew','#b4501c'],['glass','#4f9cc7','Window or glass door']];
   const sheet=p=>{if($('flat').dataset.id===p.id)return;$('flat').dataset.id=p.id;const N='http://www.w3.org/2000/svg',el=(n,a,to,t)=>{const e=document.createElementNS(N,n);for(const k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;to.append(e);return e},svg=document.createElementNS(N,'svg');
-    svg.setAttribute('viewBox','-10 -1 79 49');svg.setAttribute('role','img');svg.setAttribute('aria-label',`Floor plan, ${p.name}: `+p.rooms.map(r=>r[0]+(r[3]?' '+r[3]:'')).join(', '));
+    svg.setAttribute('viewBox','-10 -1 81 49');svg.setAttribute('role','img');svg.setAttribute('aria-label',`Floor plan, ${p.name}: `+p.rooms.map(r=>r[0]+(r[3]?' '+r[3]:'')).join(', '));
     el('path',{d:p.base,fill:'#f7f4ef'},svg);
-    for(const [k,c] of INKS)if(p.shapes[k]){if(k==='glass')el('path',{d:p.shapes[k],fill:'#fff',stroke:'#fff','stroke-width':.5},svg);el('path',{d:p.shapes[k],fill:c,stroke:k==='thing'?'#b9b1a6':c,'stroke-width':k==='glass'?.2:.06},svg)}
+    for(const [k,c] of INKS)if(p.shapes[k]){if(Array.isArray(p.shapes[k])){const g=el('g',{class:k,fill:c,stroke:'#a59c90','stroke-width':.06},svg);if(!groups[k].visible)g.style.display='none';for(const d of p.shapes[k])el('path',{d},g);continue}if(k==='glass')el('path',{d:p.shapes[k],fill:'#fff',stroke:'#fff','stroke-width':.5},svg);el('path',{d:p.shapes[k],fill:c,stroke:k==='thing'?'#b9b1a6':c,'stroke-width':k==='glass'?.2:.06},svg)}
     for(const [n,x,y,s] of p.rooms){const w=s?parseInt(s)+(+(s.match(/^\d+'(\d+)/)?.[1]||0))/12:99,L=n.length*.68>w-.5?n.split(/[ ](?=[^ ]*$)/):[n],D=s&&s.length*.52>w-.4?s.split(' × ').map((t,i)=>i?t:t+' ×'):s?[s]:[],h=L.length*1.4+D.length*1.2;let v=y-h/2+1.1;for(const t of L){el('text',{x,y:v,'font-size':1.3,'font-weight':700},svg,t);v+=1.35}for(const t of D){el('text',{x,y:v-.15,'font-size':1.08},svg,t);v+=1.15}}
     const st=el('text',{'font-size':1,transform:'translate(-8.6 0) rotate(-90)',x:-22,y:0},svg,'Street');st.style.fill='#665a50';
-    const na=el('g',{transform:'translate(66 1.6)',fill:'#4a4540'},svg);el('path',{d:'M0-1.6L.8.6L0 .1L-.8.6Z'},na);el('text',{y:1.9,'font-size':1,'font-weight':700},na,'N');
+    const na=el('g',{transform:'translate(67.5 1.6)',fill:'#4a4540'},svg);el('path',{d:'M0-1.6L.8.6L0 .1L-.8.6Z'},na);el('text',{y:1.9,'font-size':1,'font-weight':700},na,'N');
     const key=document.createElement('div');key.id='key';for(const [k,c,t] of INKS)if(t&&p.shapes[k]){const a=document.createElement('span'),i=document.createElement('i');i.style.background=c;a.append(i,t);key.append(a)}
     $('flat').replaceChildren(svg,key)};
   const setSun=i=>{sun.position.set(...[0,2,1].map(a=>SUNS[i][1][a])).multiplyScalar(1.1);sun.target.position.set(0,0,0);renderer.shadowMap.needsUpdate=true;[...$('suns').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));draw()};
@@ -231,15 +234,15 @@ const start=()=>{
   loop();
   const bytes=s=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer};
   const build=list=>{for(const r of list){
-    if(r.layer==='labels'){projects.push(...r.projects);plans.push(...r.plans);
+    if(r.layer==='labels'){projects.push(...r.projects.sort((a,b)=>a.short<b.short?-1:1));plans.push(...r.plans);
       for(const p of plans){const b=button('plans',p.name,false,()=>choose(p)),i=document.createElement('i');i.textContent=p.beds;b.append(i);b.value=p.id}
       $('plans').append(Object.assign(document.createElement('span'),{id:'custom',textContent:'Custom mix',hidden:true}));
       const named=()=>plans.find(p=>'#'+p.id===location.hash);addEventListener('hashchange',()=>{const p=named();if(p&&p!==plan)choose(p)});Object.assign(pick,(named()||plans.find(p=>p.default)).pick);
       const drops=projects.flatMap(p=>p.drop);for(const [n,x,y,s] of r.rooms){const d=drops.filter(q=>q[0]===n);tag(n,s,at(x,y,3),()=>!d.some(q=>active(q[1])))}for(const p of projects)for(const [n,x,y,s,q] of p.rooms)tag(n,s,at(x,y,3),()=>active(q));
-      for(const p of ['rear','patio','front','kitchen','garage'].map(i=>projects.find(p=>p.id===i)).filter(Boolean)){const l=document.createElement('label'),s=document.createElement('select'),v=Object.entries(p.variants);s.dataset.id=p.id;s.id='pick-'+p.id;for(const [k,n] of [['-','Leave as is'],...(v.length?v:[['','Include']])])s.append(new Option(n,k));s.onchange=()=>{if(s.value==='-')delete pick[p.id];else pick[p.id]=s.value;settle(p.id);apply()};l.append(p.short,s);$('projects').append(l)}for(const [n,a,v] of r.setbacks)tag(n,'',a==='x'?at(v,v<0?-34:-12,0):at(n[1]==='0'?-14:-21,v,0),1);continue}
+      for(const p of ['front','rear','patio','kitchen'].map(i=>projects.find(p=>p.id===i)).filter(Boolean)){const l=document.createElement('label'),s=document.createElement('select'),v=Object.entries(p.variants);s.dataset.id=p.id;s.id='pick-'+p.id;for(const [k,n] of [['-','Leave as is'],...(v.length?v:[['','Include']])])s.append(new Option(n,k));s.onchange=()=>{if(s.value==='-')delete pick[p.id];else pick[p.id]=s.value;settle(p.id);apply()};l.append(p.short,s);$('projects').append(l)}for(const [n,a,v] of r.setbacks)tag(n,'',a==='x'?at(v,v<0?-34:-12,0):at(n[1]==='0'?-14:-21,v,0),1);continue}
     const p=Float32Array.from(new Int16Array(bytes(r.pos)),v=>v/1000);let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(bytes(r.idx)),1));
     if(!r.mat.startsWith('Leaves'))g=g.toNonIndexed();g.computeVertexNormals();
-    const m=new THREE.Mesh(g,material(r));m.castShadow=r.mat!=='Glass';m.receiveShadow=true;(groups[r.layer]||groups.house).add(m);recs.push({m,own:m.material,add:r.add,cut:r.cut,layer:r.layer})}
+    const m=new THREE.Mesh(g,material(r));m.castShadow=!r.mat.endsWith('lass');m.receiveShadow=true;(groups[r.layer]||groups.house).add(m);recs.push({m,own:m.material,add:r.add,cut:r.cut,layer:r.layer})}
     apply();
     renderer.shadowMap.needsUpdate=true;draw()};
   (async()=>{try{
