@@ -32,6 +32,7 @@ header p{margin:0;font-size:14px;color:var(--soft)}
 #key{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:center;padding:4px 16px 10px;font-size:13px;color:#4a4540}#key span{display:flex;gap:6px;align-items:center}#key i{width:18px;height:12px}
 #load{position:absolute;inset:auto 20px 24px;max-width:320px;font-size:14px}
 #load i{display:block;height:6px;margin-top:8px;background:var(--line)}#load b{display:block;height:100%;width:0;background:var(--acc)}
+#files a{margin-left:6px;margin-right:10px}
 footer{background:var(--panel);padding:12px 20px 14px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:end;max-height:50vh;overflow-y:auto}
 fieldset{border:0;margin:0;padding:0;max-width:100%}
 legend{padding:0;margin-bottom:5px;font-size:13px;font-weight:600;color:var(--soft)}
@@ -60,14 +61,15 @@ small{font-size:13px;color:var(--soft);flex:1 1 100%}
 <fieldset><legend>Show</legend><div class="row" id="layers"></div></fieldset>
 <fieldset class="only3d"><legend>Sun</legend><div class="row" id="suns"></div></fieldset>
 <small id="note"></small>
-<small>Existing rooms follow a measured floor plan; heights are estimated from photos. Projects are concepts, not engineered; their cabinets and furniture are estimates. <a href="remodel-estimate.xlsx" download>Cost estimate (Excel)</a></small>
+<small>Existing rooms follow a measured floor plan; heights are estimated from photos. Projects are concepts, not engineered; their cabinets and furniture are estimates. </small>
+<small id="files">Download: <a id="pdf" href="floor-plans/all-floor-plans.pdf" download>This floor plan, 8.5 × 11 (PDF)</a> <a id="pdfs" href="floor-plans/all-floor-plans.pdf" download>All 24 combinations (PDF)</a> <a href="remodel-estimate.xlsx" download>Cost estimate (Excel)</a></small>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>
 <script>
 {
-const VER='efbc72cc';
-const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=2249423;
+const VER='5b5d7437';
+const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=2338398;
 const fail=t=>{$('msg').textContent=t;$('bar').parentNode.hidden=true};
 // feet in the model's own frame (x east, y north, z up) to scene metres
 const at=(x,y,z)=>new THREE.Vector3((x-36.5)*FT,z*FT,-(y+21)*FT);
@@ -174,13 +176,15 @@ const start=()=>{
     for(const b of document.querySelectorAll('#plans button'))b.setAttribute('aria-pressed',!!plan&&b.value===plan.id);$('custom').hidden=!!plan;
     $('view-flat').disabled=!plan;$('view-flat').title=plan?'':'Floor plans are drawn for the named plans';history.replaceState(null,'',plan?'#'+plan.id:location.pathname+location.search);
     if(!plan)view='3d';look();
+    // one printable sheet per mix, named by the projects in it
+    $('pdf').href='floor-plans/'+(ORDER.filter(i=>i in pick).join('-')||'today')+'.pdf?v='+VER;$('pdfs').href='floor-plans/all-floor-plans.pdf?v='+VER;
     const note=$('note'),say=(h,t)=>{const p=document.createElement('p'),b=document.createElement('b');b.textContent=h+' ';p.append(b,t);note.append(p)},on=projects.filter(p=>p.id in pick),sq=p=>typeof p.area==='number'?p.area:p.area[pick[p.id]]||0;note.replaceChildren();
     for(const s of document.querySelectorAll('#projects select')){s.value=pick[s.dataset.id]??'-';s.classList.toggle('on',s.dataset.id in pick)}
     if(!on.length)say('The house today.',`About ${SIZE.toLocaleString()} sq ft with the garage, ${Math.round(SIZE/LOT*100)}% of the lot.`);
     else{for(const p of on)say(p.short+(sq(p)?` adds about ${sq(p)} sq ft.`:' adds no floor area.'),p.notes[pick[p.id]]);
       if(clash)say('Swapped out.',clash);{const t=SIZE+on.reduce((a,p)=>a+sq(p),0),f=t/LOT*100;say(`Total about ${t.toLocaleString()} sq ft, ${f.toFixed(1)}% of the lot.`,f>35?'That looks over the 35% limit; check with the city.':'The limit looks like 35%, about 3,000 sq ft. Confirm with the city.')}}
     renderer.shadowMap.needsUpdate=true;draw()};
-  const projects=[];
+  const projects=[],ORDER=['front','mudroom','rear','patio','kitchen'];
   // two choices that need the same spot: keep the one just picked, drop the other
   const settle=id=>{clash='';for(const p of projects)for(const [q,why] of Object.entries(p.conflicts)){const [o,v]=q.split(':');if(p.id in pick&&pick[o]===v){delete pick[id===p.id?o:p.id];clash=why}}};
   const choose=p=>{for(const k in pick)delete pick[k];Object.assign(pick,p.pick);clash='';apply()};
@@ -234,12 +238,12 @@ const start=()=>{
   loop();
   const bytes=s=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer};
   const build=list=>{for(const r of list){
-    if(r.layer==='labels'){projects.push(...r.projects.sort((a,b)=>a.short<b.short?-1:1));plans.push(...r.plans);
+    if(r.layer==='labels'){projects.push(...r.projects.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id)));plans.push(...r.plans);
       for(const p of plans){const b=button('plans',p.name,false,()=>choose(p)),i=document.createElement('i');i.textContent=p.beds;b.append(i);b.value=p.id}
       $('plans').append(Object.assign(document.createElement('span'),{id:'custom',textContent:'Custom mix',hidden:true}));
       const named=()=>plans.find(p=>'#'+p.id===location.hash);addEventListener('hashchange',()=>{const p=named();if(p&&p!==plan)choose(p)});Object.assign(pick,(named()||plans.find(p=>p.default)).pick);
       const drops=projects.flatMap(p=>p.drop);for(const [n,x,y,s] of r.rooms){const d=drops.filter(q=>q[0]===n);tag(n,s,at(x,y,3),()=>!d.some(q=>active(q[1])))}for(const p of projects)for(const [n,x,y,s,q] of p.rooms)tag(n,s,at(x,y,3),()=>active(q));
-      for(const p of ['front','rear','patio','kitchen'].map(i=>projects.find(p=>p.id===i)).filter(Boolean)){const l=document.createElement('label'),s=document.createElement('select'),v=Object.entries(p.variants);s.dataset.id=p.id;s.id='pick-'+p.id;for(const [k,n] of [['-','Leave as is'],...(v.length?v:[['','Include']])])s.append(new Option(n,k));s.onchange=()=>{if(s.value==='-')delete pick[p.id];else pick[p.id]=s.value;settle(p.id);apply()};l.append(p.short,s);$('projects').append(l)}for(const [n,a,v] of r.setbacks)tag(n,'',a==='x'?at(v,v<0?-34:-12,0):at(n[1]==='0'?-14:-21,v,0),1);continue}
+      for(const p of projects){const l=document.createElement('label'),s=document.createElement('select'),v=Object.entries(p.variants);s.dataset.id=p.id;s.id='pick-'+p.id;for(const [k,n] of [['-','Leave as is'],...(v.length?v:[['','Include']])])s.append(new Option(n,k));s.onchange=()=>{if(s.value==='-')delete pick[p.id];else pick[p.id]=s.value;settle(p.id);apply()};l.append(p.short,s);$('projects').append(l)}for(const [n,a,v] of r.setbacks)tag(n,'',a==='x'?at(v,v<0?-34:-12,0):at(n[1]==='0'?-14:-21,v,0),1);continue}
     const p=Float32Array.from(new Int16Array(bytes(r.pos)),v=>v/1000);let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(bytes(r.idx)),1));
     if(!r.mat.startsWith('Leaves'))g=g.toNonIndexed();g.computeVertexNormals();
     const m=new THREE.Mesh(g,material(r));m.castShadow=!r.mat.endsWith('lass');m.receiveShadow=true;(groups[r.layer]||groups.house).add(m);recs.push({m,own:m.material,add:r.add,cut:r.cut,layer:r.layer})}
