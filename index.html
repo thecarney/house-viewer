@@ -35,6 +35,7 @@ button{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);bor
 #note{color:var(--ink);flex:1 1 100%;max-width:none;columns:3 34ch;column-gap:28px}#note p{margin:0 0 4px;break-inside:avoid}#note b{font-weight:700}
 #projects{flex-wrap:wrap}#projects label{display:grid;gap:3px;font-size:13px;font-weight:600}
 select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:600 15px/1.2 inherit;font-family:inherit;max-width:100%}select.on{border-color:var(--on);box-shadow:inset 0 0 0 1px var(--on)}
+.get{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;color:var(--ink);font-weight:600;font-size:15px;line-height:1.2}.get:hover{border-color:var(--on)}
 button:hover{border-color:var(--on)}button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--onink)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 small{font-size:13px;color:var(--soft);flex:1 1 220px;max-width:52ch}
@@ -52,6 +53,7 @@ small{font-size:13px;color:var(--soft);flex:1 1 220px;max-width:52ch}
 <fieldset id="projects-set"><legend>Projects to include</legend><div class="row" id="projects"></div></fieldset>
 <fieldset><legend>Show</legend><div class="row" id="layers"></div></fieldset>
 <fieldset><legend>Sun</legend><div class="row" id="suns"></div></fieldset>
+<fieldset id="costs"><legend>Costs</legend><a class="get" href="remodel-estimate.xlsx" download>Download the cost estimate (Excel)</a></fieldset>
 <small id="note"></small>
 <small>Existing rooms follow a measured floor plan; heights are estimated from photos. Projects are concepts, not engineered.</small>
 </footer>
