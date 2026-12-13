@@ -33,7 +33,7 @@ header p{margin:0;font-size:14px;color:var(--soft)}
 #load{position:absolute;inset:auto 20px 24px;max-width:320px;font-size:14px}
 #load i{display:block;height:6px;margin-top:8px;background:var(--line)}#load b{display:block;height:100%;width:0;background:var(--acc)}
 #files a{margin-left:6px;margin-right:10px}
-footer{background:var(--panel);padding:12px 20px 14px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:end;max-height:50vh;overflow-y:auto}
+footer{background:var(--panel);padding:12px 20px 14px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:end;max-height:32vh;overflow-y:auto}
 fieldset{border:0;margin:0;padding:0;max-width:100%}
 legend{padding:0;margin-bottom:5px;font-size:13px;font-weight:600;color:var(--soft)}
 .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
@@ -43,7 +43,7 @@ small a{color:var(--ink)}
 button:hover{border-color:var(--on)}button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--onink)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 small{font-size:13px;color:var(--soft);flex:1 1 100%}
-@media(max-width:600px){#picks{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}#picks>fieldset{flex:none;max-width:none}#nav{right:8px;top:8px}#globe{width:96px;height:96px}footer{max-height:46vh;overflow-y:auto;padding:10px 16px 12px;gap:8px 20px}header{padding:10px 16px}small{flex-basis:100%}}
+@media(max-width:600px){#picks{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}#picks>fieldset{flex:none;max-width:none}#nav{right:8px;top:8px}#globe{width:96px;height:96px}footer{max-height:34vh;overflow-y:auto;padding:10px 16px 12px;gap:8px 20px}header{padding:10px 16px}small{flex-basis:100%}}
 </style></head><body>
 <header><h1>House model</h1><p id="how"><span class="mouse">Drag to turn, right-drag to move, scroll to zoom. Double-click a spot to center on it.</span><span class="touch">One finger turns, two fingers move and zoom. Double-tap a spot to center on it.</span></p><div id="picks"></div><div id="sum" aria-live="polite"><span id="total"></span><button id="reset" type="button">Back to today</button></div></header>
 <main>
@@ -59,23 +59,23 @@ small{font-size:13px;color:var(--soft);flex:1 1 100%}
 <fieldset class="only3d"><legend>Sun</legend><div class="row" id="suns"></div></fieldset>
 <small id="note"></small>
 <small>Existing rooms follow a measured floor plan; heights are estimated from photos. Projects are concepts, not engineered; their cabinets and furniture are estimates. </small>
-<small id="files">Download: <a id="pdf" href="floor-plans/all-floor-plans.pdf" download>This floor plan, 8.5 × 11 (PDF)</a> <a id="pdfs" href="floor-plans/all-floor-plans.pdf" download>All 24 floor plans (PDF)</a> <a href="remodel-estimate.xlsx" download>Cost estimate (Excel)</a></small>
+<small id="files">Download: <a id="pdf" href="floor-plans/all-floor-plans.pdf" download>This floor plan, 8.5 × 11 (PDF)</a> <a id="pdfs" href="floor-plans/all-floor-plans.pdf" download>All 48 floor plans (PDF)</a> <a href="remodel-estimate.xlsx" download>Cost estimate (Excel)</a></small>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>
 <script>
 {
-const VER='6ab14cb9';
-const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=2647634;
+const VER='0f9d40e6';
+const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=3204855;
 const fail=t=>{$('msg').textContent=t;$('bar').parentNode.hidden=true};
 // feet in the model's own frame (x east, y north, z up) to scene metres
 const at=(x,y,z)=>new THREE.Vector3((x-36.5)*FT,z*FT,-(y+21)*FT);
-const VIEWS={mudroom:[[-15,-30,9],[8,-21,3.5]],front:[[-66,-58,40],[12,-24,0]],back:[[125,-82,66],[52,-22,0]],inside:[[64,-62,66],[38,-15,0]]}, HOME=VIEWS.front;
-// the table of choices: one pick per group. Each choice is a project id, or '' for how it is today
-const PICKS=[['Front',[['','As is','Narrow entry'],['mudroom','Porch mudroom','Lockers, way in from garage'],['front','Front bedrooms','2 new rooms, 1 becomes entry hall']]],
- ['Back',[['','As is','Old master'],['rear','Master wing','New master and bath, frees a room']]],
- ['Patio',[['','As is','Open'],['patio','Covered patio','Cook and eat in the rain']]],
- ['Kitchen',[['','As is','Closed off'],['kitchen','Open kitchen','Walls out, island. Placeholder']]]];
+const VIEWS={mudroom:[[-17,-18.5,6],[6,-23,3.8]],entry:[[8,-58,38],[12,-28,0]],long:[[22,-46,42],[21,-9,0]],front:[[-66,-58,40],[12,-24,0]],back:[[125,-82,66],[52,-22,0]],inside:[[64,-62,66],[38,-15,0]]}, HOME=VIEWS.front;
+// the table of choices: one pick per group. Each choice lists its project ids (steps include the ones before), or '' for how it is today. Last item: the view to turn to
+const PICKS=[['Front, in steps',[['','As is','Narrow entry','front'],['mudroom','Mudroom','Lockers, garage door','mudroom'],['mudroom front','+ Bedrooms','Bed 1 is an office','front'],['mudroom front hall','+ Entry hall','Bed 1 opens up','entry']]],
+ ['Back',[['','As is','Old master','back'],['rear','Master wing','New master and bath','back']]],
+ ['Patio',[['','As is','Open','back'],['patio','Covered patio','Cook in the rain','back']]],
+ ['Kitchen',[['','As is','Closed off','inside'],['kitchen','Open','Walls out, island','inside'],['kitchen garage','Open and longer','Garage moves forward','long']]]];
 const LAYERS=['roof','trees','fences','sheds','fixtures','furniture','setbacks','house','yard'], TOGGLES=[['roof','Roof',true],['fixtures','Cabinets and fixtures',true],['furniture','Furniture',true],['setbacks','Setback lines',false]];
 const SUNS=[['Morning',[38,-12,32]],['Afternoon',[-34,28,40]]];
 const PAT={'Shingles EW slopes':1,'Shingles NS slopes':2,'Siding':3,'Fence':4,'Front gate':4,'Shed wall':5,'Stone':6,'River rock':7,'Retaining block':8,'Brick':13,'Lawn':9,'Mulch':10,'Gravel':10,'Leaves green':11,'Leaves maple':11,'Leaves plum':11,'Palm fronds':11,'Stucco':12,'Concrete':12,'Driveway':12,'Asphalt':12};
@@ -152,7 +152,7 @@ const start=()=>{
   ctl.listenToKeyEvents(cv);
   const draw=()=>{dirty=true};
   ctl.addEventListener('change',draw); ctl.addEventListener('start',()=>{tween=null});
-  let plan=null,links={},hot='',changes=false,lifted=false,view='3d';const pick={},plans=[];const recs=[];
+  let plan=null,links={},hot=[],changes=false,lifted=false,view='3d';const pick={},plans=[];const recs=[];
   const groups={}; for(const k of LAYERS){groups[k]=new THREE.Group();scene.add(groups[k])}
   const still=matchMedia('(prefers-reduced-motion: reduce)');
   const fit=()=>{const w=main.clientWidth,h=main.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;
@@ -174,7 +174,7 @@ const start=()=>{
   const apply=()=>{for(const r of recs){const gone=r.cut&&r.cut.some(active);
       r.m.visible=(!r.add||active(r.add))&&!gone}
     const key=o=>Object.keys(o).sort().join();plan=plans.find(p=>key(p.pick)===key(pick));
-    for(const b of document.querySelectorAll('#picks button'))b.setAttribute('aria-pressed',b.value?b.value in pick:!PICKS[b.dataset.g][1].some(c=>c[0]&&c[0] in pick));
+    for(const b of document.querySelectorAll('#picks button')){const ids=b.value.split(' ').filter(Boolean),all=PICKS[b.dataset.g][1].at(-1)[0].split(' ');b.setAttribute('aria-pressed',all.every(k=>k in pick===ids.includes(k)))}
     history.replaceState(null,'',plan.id==='today'?location.pathname+location.search:'#'+plan.id);$('reset').hidden=plan.id==='today';
     const tot=SIZE+plan.area,bold=t=>Object.assign(document.createElement('b'),{textContent:t});$('total').replaceChildren(plan.id==='today'?'Today: ':'This mix: ',bold(plan.beds),`, about ${tot.toLocaleString()} sq ft with the garage`+(plan.id==='today'?'. Pick one from each group; any mix works.':plan.area?`, up from ${SIZE.toLocaleString()}`:', same as today'));
     tint();look();
@@ -185,16 +185,17 @@ const start=()=>{
     else{for(const p of on)say(p.short+(sq(p)?` adds about ${sq(p)} sq ft.`:' adds no floor area.'),p.notes[pick[p.id]]);
       {const t=SIZE+on.reduce((a,p)=>a+sq(p),0),f=t/LOT*100;say(`Total about ${t.toLocaleString()} sq ft, ${f.toFixed(1)}% of the lot.`,f>35?'That looks over the 35% limit; check with the city.':'The limit looks like 35%, about 3,000 sq ft. Confirm with the city.')}}
     renderer.shadowMap.needsUpdate=true;draw()};
-  const projects=[],ORDER=['mudroom','front','rear','patio','kitchen'];
+  const projects=[],ORDER=['mudroom','front','hall','rear','patio','kitchen','garage'];
   // new work in orange: all of it while "Highlight changes" is on, or just the piece picked a moment ago
   const HOT=new THREE.MeshStandardMaterial({color:0xa82f06,roughness:.95});
-  const tint=()=>{for(const r of recs)r.m.material=r.add&&r.layer!=='furniture'&&!r.mat.endsWith('lass')&&(changes||hot&&r.add.split('&').includes(hot+':'))?HOT:r.own;draw()};
-  const choose=(g,id)=>{for(const [k] of PICKS[g][1])delete pick[k];if(id)pick[id]='';clearTimeout(choose.t);hot=id;apply();
-    if(id)choose.t=setTimeout(()=>{hot='';tint()},2200);if(view!=='3d')return;
-    const side=id==='mudroom'?id:['front','back','back','inside'][g];   // turn to the side that changed; the kitchen needs the roof off
-    if(side==='inside'){if(groups.roof.visible){lifted=true;show('roof',false)}}else if(lifted){lifted=false;show('roof',true)}
+  const tint=()=>{for(const r of recs)r.m.material=r.add&&r.layer!=='furniture'&&!r.mat.endsWith('lass')&&(changes||hot.some(h=>r.add.split('&').includes(h+':')))?HOT:r.own;draw()};
+  const choose=(g,id)=>{const ids=id.split(' ').filter(Boolean),was={...pick},all=PICKS[g][1].at(-1)[0].split(' ');for(const k of all)delete pick[k];for(const k of ids)pick[k]='';
+    clearTimeout(choose.t);hot=ids.filter(k=>!(k in was));if(!hot.length)hot=ids.slice(-1);apply();   // flash what this click added
+    if(id)choose.t=setTimeout(()=>{hot=[];tint()},2200);if(view!=='3d')return;
+    const side=PICKS[g][1].find(c=>c[0]===id)[3];   // turn to the side that changed; inside views need the roof off
+    if(['inside','entry','long'].includes(side)){if(groups.roof.visible){lifted=true;show('roof',false)}}else if(lifted){lifted=false;show('roof',true)}
     fly(...pose(VIEWS[side]))};
-  const load=p=>{for(const k in pick)delete pick[k];Object.assign(pick,p);hot='';if(lifted){lifted=false;show('roof',true)}apply()};
+  const load=p=>{for(const k in pick)delete pick[k];Object.assign(pick,p);hot=[];if(lifted){lifted=false;show('roof',true)}apply()};
   $('reset').onclick=()=>load({});
   [['3d','3D'],['flat','Floor plan']].forEach(([k,n])=>{button('views',n,k==='3d',()=>{view=k;look()}).id='view-'+k});
   const look=()=>{const f=view==='flat';$('flat').hidden=!f;$('nav').hidden=$('tags').hidden=$('how').hidden=f;for(const e of document.querySelectorAll('.only3d'))e.hidden=f;for(const k of ['3d','flat'])$('view-'+k).setAttribute('aria-pressed',view===k);if(f)sheet(plan);draw()};
