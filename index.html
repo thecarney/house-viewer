@@ -24,7 +24,7 @@ header p{margin:0;font-size:14px;color:var(--soft)}
 #nav span{font-size:13px;font-weight:600;line-height:1.2;padding:3px 8px;border-radius:4px;background:var(--panel)}
 #zoom{display:grid;gap:6px}#zoom button{width:44px;padding:0;font-size:22px;line-height:1;display:grid;place-items:center}
 #tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}#tags [hidden]{display:none!important}#tags span{position:absolute;left:0;top:0;padding:3px 7px;border-radius:4px;background:var(--panel);font-size:13px;font-weight:600;line-height:1.2;text-align:center;white-space:nowrap;will-change:transform}#tags span i{display:block;font-style:normal;font-weight:450;font-size:12px;color:var(--soft)}#tags .set{background:#b3261e;color:#fff}
-#picks{display:flex;flex-wrap:wrap;gap:8px 22px;flex:1 1 100%;margin-top:8px}#picks>fieldset>div{display:flex;gap:0}#picks button{display:grid;gap:3px;align-content:center;text-align:left;padding:7px 12px;border-radius:0;margin-left:-1px}#picks button:first-child{border-radius:6px 0 0 6px;margin-left:0}#picks button:last-child{border-radius:0 6px 6px 0}#picks button:hover,#picks button[aria-pressed=true]{z-index:1;position:relative}#picks i{font-style:normal;font-weight:450;font-size:13px;color:var(--soft)}#picks [aria-pressed=true] i{color:inherit}
+#picks{display:flex;flex-wrap:wrap;gap:8px 18px;flex:1 1 100%;margin-top:8px}#picks>fieldset>div{display:flex;gap:0}#picks button{display:grid;gap:3px;align-content:center;text-align:left;padding:7px 10px;border-radius:0;margin-left:-1px}#picks button:first-child{border-radius:6px 0 0 6px;margin-left:0}#picks button:last-child{border-radius:0 6px 6px 0}#picks button:hover,#picks button[aria-pressed=true]{z-index:1;position:relative}#picks i{font-style:normal;font-weight:450;font-size:13px;color:var(--soft)}#picks [aria-pressed=true] i{color:inherit}
 #sum{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:15px;margin-top:4px}#sum b{font-weight:700}#reset{min-height:32px;padding:0 10px;font-size:13px}
 [hidden]{display:none!important}
 #views{position:absolute;left:14px;top:14px;display:flex;gap:6px;z-index:2}button:disabled{opacity:.5;cursor:default}
@@ -59,23 +59,25 @@ small{font-size:13px;color:var(--soft);flex:1 1 100%}
 <fieldset class="only3d"><legend>Sun</legend><div class="row" id="suns"></div></fieldset>
 <small id="note"></small>
 <small>Existing rooms follow a measured floor plan; heights are estimated from photos. Projects are concepts, not engineered; their cabinets and furniture are estimates. </small>
-<small id="files">Download: <a id="pdf" href="floor-plans/all-floor-plans.pdf" download>This floor plan, 8.5 × 11 (PDF)</a> <a id="pdfs" href="floor-plans/all-floor-plans.pdf" download>All 48 floor plans (PDF)</a> <a href="remodel-estimate.xlsx" download>Cost estimate (Excel)</a></small>
+<small id="files">Download: <a id="pdf" href="floor-plans/all-floor-plans.pdf" download>This floor plan, 8.5 × 11 (PDF)</a> <a id="pdfs" href="floor-plans/all-floor-plans.pdf" download>All 64 floor plans (PDF)</a> <a href="remodel-estimate.xlsx" download>Cost estimate (Excel)</a></small>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>
 <script>
 {
-const VER='0f9d40e6';
-const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=3204855;
+const VER='9a58d4ad';
+const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=3513978;
 const fail=t=>{$('msg').textContent=t;$('bar').parentNode.hidden=true};
 // feet in the model's own frame (x east, y north, z up) to scene metres
 const at=(x,y,z)=>new THREE.Vector3((x-36.5)*FT,z*FT,-(y+21)*FT);
-const VIEWS={mudroom:[[-17,-18.5,6],[6,-23,3.8]],entry:[[8,-58,38],[12,-28,0]],long:[[22,-46,42],[21,-9,0]],front:[[-66,-58,40],[12,-24,0]],back:[[125,-82,66],[52,-22,0]],inside:[[64,-62,66],[38,-15,0]]}, HOME=VIEWS.front;
+const VIEWS={mudroom:[[-17,-18.5,6],[6,-23,3.8]],entry:[[8,-58,38],[12,-28,0]],long:[[22,-46,42],[21,-9,0]],front:[[-66,-58,40],[12,-24,0]],back:[[125,-82,66],[52,-22,0]],dining:[[38.5,-29,19],[38.5,-4.5,2]],inside:[[64,-62,66],[38,-15,0]]}, HOME=VIEWS.front;
 // the table of choices: one pick per group. Each choice lists its project ids (steps include the ones before), or '' for how it is today. Last item: the view to turn to
 const PICKS=[['Front, in steps',[['','As is','Narrow entry','front'],['mudroom','Mudroom','Lockers, garage door','mudroom'],['mudroom front','+ Bedrooms','Bed 1 is an office','front'],['mudroom front hall','+ Entry hall','Bed 1 opens up','entry']]],
  ['Back',[['','As is','Old master','back'],['rear','Master wing','New master and bath','back']]],
  ['Patio',[['','As is','Open','back'],['patio','Covered patio','Cook in the rain','back']]],
- ['Kitchen',[['','As is','Closed off','inside'],['kitchen','Open','Walls out, island','inside'],['kitchen garage','Open and longer','Garage moves forward','long']]]];
+ ['Kitchen',[['','As is','Half walls','inside'],['store east','More storage','Same walls','dining'],['store kitchen','Open','Walls out, island','inside'],['store kitchen garage','Open and longer','Garage forward','long']]]];
+// every project a group can turn on, and kitchen storage as cabinet volume in cubic feet (storage_study.py)
+const IDS=PICKS.map(p=>[...new Set(p[1].flatMap(c=>c[0].split(' ')).filter(Boolean))]), STORAGE={'':197,'store east':266,'store kitchen':254,'store kitchen garage':300};
 const LAYERS=['roof','trees','fences','sheds','fixtures','furniture','setbacks','house','yard'], TOGGLES=[['roof','Roof',true],['fixtures','Cabinets and fixtures',true],['furniture','Furniture',true],['setbacks','Setback lines',false]];
 const SUNS=[['Morning',[38,-12,32]],['Afternoon',[-34,28,40]]];
 const PAT={'Shingles EW slopes':1,'Shingles NS slopes':2,'Siding':3,'Fence':4,'Front gate':4,'Shed wall':5,'Stone':6,'River rock':7,'Retaining block':8,'Brick':13,'Lawn':9,'Mulch':10,'Gravel':10,'Leaves green':11,'Leaves maple':11,'Leaves plum':11,'Palm fronds':11,'Stucco':12,'Concrete':12,'Driveway':12,'Asphalt':12};
@@ -174,7 +176,7 @@ const start=()=>{
   const apply=()=>{for(const r of recs){const gone=r.cut&&r.cut.some(active);
       r.m.visible=(!r.add||active(r.add))&&!gone}
     const key=o=>Object.keys(o).sort().join();plan=plans.find(p=>key(p.pick)===key(pick));
-    for(const b of document.querySelectorAll('#picks button')){const ids=b.value.split(' ').filter(Boolean),all=PICKS[b.dataset.g][1].at(-1)[0].split(' ');b.setAttribute('aria-pressed',all.every(k=>k in pick===ids.includes(k)))}
+    for(const b of document.querySelectorAll('#picks button')){const ids=b.value.split(' ').filter(Boolean),all=IDS[b.dataset.g];b.setAttribute('aria-pressed',all.every(k=>k in pick===ids.includes(k)))}
     history.replaceState(null,'',plan.id==='today'?location.pathname+location.search:'#'+plan.id);$('reset').hidden=plan.id==='today';
     const tot=SIZE+plan.area,bold=t=>Object.assign(document.createElement('b'),{textContent:t});$('total').replaceChildren(plan.id==='today'?'Today: ':'This mix: ',bold(plan.beds),`, about ${tot.toLocaleString()} sq ft with the garage`+(plan.id==='today'?'. Pick one from each group; any mix works.':plan.area?`, up from ${SIZE.toLocaleString()}`:', same as today'));
     tint();look();
@@ -184,16 +186,17 @@ const start=()=>{
     if(!on.length)say('The house today.',`About ${SIZE.toLocaleString()} sq ft with the garage, ${Math.round(SIZE/LOT*100)}% of the lot.`);
     else{for(const p of on)say(p.short+(sq(p)?` adds about ${sq(p)} sq ft.`:' adds no floor area.'),p.notes[pick[p.id]]);
       {const t=SIZE+on.reduce((a,p)=>a+sq(p),0),f=t/LOT*100;say(`Total about ${t.toLocaleString()} sq ft, ${f.toFixed(1)}% of the lot.`,f>35?'That looks over the 35% limit; check with the city.':'The limit looks like 35%, about 3,000 sq ft. Confirm with the city.')}}
+    {const k=PICKS[3][1].find(c=>IDS[3].every(i=>i in pick===c[0].split(' ').includes(i)))[0];if(k)say('Kitchen storage',`goes up about ${Math.round((STORAGE[k]/STORAGE['']-1)*20)*5}% from today, counting the dining cabinets and the cart. Today's sizes are estimates.`)}
     renderer.shadowMap.needsUpdate=true;draw()};
-  const projects=[],ORDER=['mudroom','front','hall','rear','patio','kitchen','garage'];
+  const projects=[],ORDER=['mudroom','front','hall','rear','patio','store','east','kitchen','garage'];
   // new work in orange: all of it while "Highlight changes" is on, or just the piece picked a moment ago
   const HOT=new THREE.MeshStandardMaterial({color:0xa82f06,roughness:.95});
   const tint=()=>{for(const r of recs)r.m.material=r.add&&r.layer!=='furniture'&&!r.mat.endsWith('lass')&&(changes||hot.some(h=>r.add.split('&').includes(h+':')))?HOT:r.own;draw()};
-  const choose=(g,id)=>{const ids=id.split(' ').filter(Boolean),was={...pick},all=PICKS[g][1].at(-1)[0].split(' ');for(const k of all)delete pick[k];for(const k of ids)pick[k]='';
+  const choose=(g,id)=>{const ids=id.split(' ').filter(Boolean),was={...pick},all=IDS[g];for(const k of all)delete pick[k];for(const k of ids)pick[k]='';
     clearTimeout(choose.t);hot=ids.filter(k=>!(k in was));if(!hot.length)hot=ids.slice(-1);apply();   // flash what this click added
     if(id)choose.t=setTimeout(()=>{hot=[];tint()},2200);if(view!=='3d')return;
     const side=PICKS[g][1].find(c=>c[0]===id)[3];   // turn to the side that changed; inside views need the roof off
-    if(['inside','entry','long'].includes(side)){if(groups.roof.visible){lifted=true;show('roof',false)}}else if(lifted){lifted=false;show('roof',true)}
+    if(['inside','entry','long','dining'].includes(side)){if(groups.roof.visible){lifted=true;show('roof',false)}}else if(lifted){lifted=false;show('roof',true)}
     fly(...pose(VIEWS[side]))};
   const load=p=>{for(const k in pick)delete pick[k];Object.assign(pick,p);hot=[];if(lifted){lifted=false;show('roof',true)}apply()};
   $('reset').onclick=()=>load({});
