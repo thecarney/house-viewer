@@ -26,7 +26,7 @@ header p{margin:0;font-size:14px;color:var(--soft)}
 #nav span{font-size:13px;font-weight:600;line-height:1.2;padding:3px 8px;border-radius:4px;background:var(--panel)}
 #zoom{display:grid;gap:6px}#zoom button{width:44px;padding:0;font-size:22px;line-height:1;display:grid;place-items:center}
 #tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}#tags [hidden]{display:none!important}#tags span{position:absolute;left:0;top:0;padding:3px 7px;border-radius:4px;background:var(--panel);font-size:13px;font-weight:600;line-height:1.2;text-align:center;white-space:nowrap;will-change:transform}#tags span i{display:block;font-style:normal;font-weight:450;font-size:12px;color:var(--soft)}#tags .set{background:#b3261e;color:#fff}
-#picks{display:flex;flex-wrap:wrap;gap:8px 14px;flex:1 1 100%;margin-top:8px}#picks>fieldset>div{display:flex;gap:0}#picks button{display:grid;gap:3px;align-content:center;text-align:left;padding:7px 8px;border-radius:0;margin-left:-1px}#picks button:first-child{border-radius:6px 0 0 6px;margin-left:0}#picks button:last-child{border-radius:0 6px 6px 0}#picks button:hover,#picks button[aria-pressed=true]{z-index:1;position:relative}#picks i{font-style:normal;font-weight:450;font-size:13px;color:var(--soft)}#picks [aria-pressed=true] i{color:inherit}
+#picks{display:flex;flex-wrap:wrap;gap:12px 20px;flex:1 1 100%;margin-top:8px}#picks>fieldset{flex:1 1 280px}#picks button{display:grid;grid-template-columns:20px 22px minmax(0,1fr);gap:1px 8px;align-items:center;text-align:left;width:100%;padding:5px 9px;border-radius:0;margin-top:-1px;line-height:1.25}#picks button:first-child{border-radius:6px 6px 0 0;margin-top:0}#picks button:last-child{border-radius:0 0 6px 6px}#picks button:only-child{border-radius:6px}#picks button:hover,#picks button:focus-visible{z-index:1;position:relative}#picks u{grid-row:1/3;width:20px;height:20px;border:1.5px solid var(--on);border-radius:4px;background:#fff;display:grid;place-items:center;text-decoration:none}#picks button>b{grid-row:1/3;font-weight:700}#picks i{grid-column:3;font-style:normal;font-weight:450;font-size:13px;color:var(--soft)}#picks [aria-checked=true]{background:#efe8de}#picks [aria-checked=true] u{background:var(--on)}#picks [aria-checked=true] u::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}#picks [value=suite][aria-checked=true] u{background:#2f7a1e;border-color:#2f7a1e}
 #sum{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:15px;margin-top:4px;min-height:32px}#sum b{font-weight:700}#told{display:block}#told:empty{display:none}#told{color:var(--acc);font-weight:600}#reset{min-height:32px;padding:0 10px;font-size:13px}
 [hidden]{display:none!important}
 #views{position:absolute;left:14px;top:14px;display:flex;gap:6px;z-index:2}button:disabled{opacity:.5;cursor:default}
@@ -48,7 +48,7 @@ small{font-size:13px;color:var(--soft);flex:1 1 100%}
 /* narrow or short screens: the page scrolls and the map keeps its own full row, so wrapped menus never squeeze it */
 @media(max-width:900px),(max-height:600px){html,body{height:auto}body{display:block;overflow:visible}main{height:max(340px,min(68vh,640px));height:max(340px,min(68svh,640px))}footer{height:auto;overflow:visible}}
 @media(max-width:600px){#nav{right:8px;top:8px}#globe{width:96px;height:96px}footer{padding:10px 16px 12px;gap:8px 20px}header{padding:10px 16px}small{flex-basis:100%}}
-#left{display:contents}#show{display:flex;flex-wrap:wrap;gap:10px 28px}#more,#shut,#legend{display:none}
+#left{display:contents}#show{flex:1 1 100%}#show fieldset{margin-top:8px}summary{cursor:pointer;font-size:14px;font-weight:600;min-height:32px;padding:6px 0;line-height:20px}#more,#shut,#legend{display:none}
 /* wide screens: options on the left, the map fills the rest, details slide over its right side */
 @media(min-width:901px) and (min-height:601px){
 body{grid-template:100vh/340px minmax(0,1fr);overflow:hidden}
@@ -56,8 +56,8 @@ header{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;g
 #left{display:flex;flex-direction:column;gap:10px;flex:1 1 0;min-height:0;overflow-y:auto;padding:14px 16px 12px}#left>*{flex:none}
 h1{font-size:24px}legend{margin-bottom:3px}
 #views{position:static;gap:0}#views button{flex:1;min-height:38px;border-radius:0 6px 6px 0}#views button:first-child{border-radius:6px 0 0 6px;margin-right:-1px}
-#picks{flex-direction:column;flex-wrap:nowrap;gap:8px;margin:0}#picks button{flex:1 1 auto;padding:5px 8px;min-height:42px}
-#show{gap:8px}#show .row{flex-wrap:wrap}#show button{min-height:34px;padding:0 10px;font-size:14px}
+#picks{flex-direction:column;flex-wrap:nowrap;gap:9px;margin:0}#picks>fieldset{flex:none}#picks button{min-height:42px;padding:3px 9px;font-size:14.5px}#picks i{font-size:12.5px}
+#show .row{flex-wrap:wrap}#show button{min-height:34px;padding:0 10px;font-size:14px}
 #sum{flex:none;display:flex;gap:8px;margin:0;padding:12px 16px 14px;border-top:1px solid var(--line);line-height:1.35}#sum>div{flex:1 1 100%}#reset,#more{display:block;flex:1 1 auto;min-height:38px;padding:0 10px;font-size:14px}
 footer{position:fixed;z-index:3;right:0;top:0;bottom:0;width:360px;height:auto;display:none;padding:14px 18px 20px;border-left:1px solid var(--line);box-shadow:-6px 0 18px #2a242026}
 .open footer{display:block}.open #nav{right:374px}.open #load{right:380px}
@@ -78,8 +78,8 @@ footer>*{display:block}#shut{display:block;float:right;width:40px;min-height:40p
 </main>
 <footer id="details" aria-label="Details">
 <button id="shut" type="button" aria-label="Close details">&times;</button>
-<div id="show"><fieldset><legend>Show</legend><div class="row" id="layers"></div></fieldset>
-<fieldset class="only3d"><legend>Sun</legend><div class="row" id="suns"></div></fieldset></div>
+<details id="show"><summary>View settings</summary><fieldset><legend>Show</legend><div class="row" id="layers"></div></fieldset>
+<fieldset class="only3d"><legend>Sun</legend><div class="row" id="suns"></div></fieldset></details>
 <small id="note"></small>
 <div id="legend"><b>Floor plan key</b></div>
 <small>Existing rooms follow a measured floor plan; heights are estimated from photos. Projects are concepts, not engineered; their cabinets and furniture are estimates. </small>
@@ -89,25 +89,30 @@ footer>*{display:block}#shut{display:block;float:right;width:40px;min-height:40p
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>
 <script>
 {
-const VER='b726ed79';
-const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=3828161;
+const VER='61f36262';
+const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=3820298;
 const fail=t=>{$('msg').textContent=t;$('bar').parentNode.hidden=true};
 // feet in the model's own frame (x east, y north, z up) to scene metres
 const at=(x,y,z)=>new THREE.Vector3((x-36.5)*FT,z*FT,-(y+21)*FT);
 const HOME=[[-66,-58,40],[12,-24,0]];
-// the table of choices: one pick per group. Each choice lists its project ids, or '' for how it is today. Last item: 1 if the change is inside, so the roof has to come off to see it. Must match combos() in floor_plans.py
-const PICKS=[['Front',[['','As is','Narrow entry',0],['front','New front','Bedroom, office',0],['front baths','Front + baths','2 new baths',1]]],
- ['Garage',[['','As is','23 ft deep',0],['garage','Forward','To 20 ft line',0]]],
- ['Master bedroom',[['','As is',"12' × 14'",0],['addon','New bedroom','Same new baths',1],['suite','Full suite','Bigger baths',1]]],
- ['Patio',[['','As is','Open',0],['patio','Roof kit',"12' × 16'",0]]],
- ['Kitchen',[['','As is','Half walls',0],['closet','Pantry','Closet',1],['pantry','Pantry','Walk-in',1],['pantry long','Longer','Pantry, island',1]]]];
-// every project a group can turn on, and kitchen storage as cabinet volume in cubic feet (kitchen_final.py)
-const IDS=PICKS.map(p=>[...new Set(p[1].flatMap(c=>c[0].split(' ')).filter(Boolean))]), STORAGE={'':197,'closet':229,'pantry':298,'pantry long':367};
-// Some choices need another one. Turn that on (or step back) and say so, so every click works.
-const settle=(p,g)=>{const has=k=>k in p,said=[];
-  if(has('long')&&!has('garage')){if(g===1){delete p.long;said.push('The longer kitchen needs the garage forward, so the kitchen went back to the walk-in pantry.')}else{p.garage='';said.push('The garage moved forward too. The longer kitchen needs that space.')}}
-  if((has('addon')||has('suite'))&&!has('baths')){if(g===0){delete p.addon;delete p.suite;said.push('The new masters build on the new front and baths, so the master went back to as is.')}else{p.front=p.baths='';said.push('The new front and baths turned on too. This master builds on them.')}}
-  return said.join(' ')};
+// the menu: [project id, code, name, small print, 1 if the change is inside so the roof has to come off to see it]. Must match combos() in floor_plans.py
+const ITEMS=[['Path A: south half of the house, phased',[['front','A1','Two-bedroom addition','One room set up as an office',0],['baths','A2','Reconfigure bathrooms','Both baths rebuilt, two sinks each',1],['addon','A3','Master bedroom addition','Old bedroom becomes the closet',1]]],
+ ['Path B: south half of the house, all at once',[['suite','B','A1 and A3, with larger baths','Larger baths show in green',1]]],
+ ['Other projects',[['closet','C1','Pantry closet','Only the water heater moves',1],['pantry','C2','Walk-in pantry','Furnace and water heater move',1],['garage','D1','Garage bump-out','To the 20 ft line',0],['long','D2','Longer kitchen','Needs C2 and D1',1],['patio','E1','Patio pergola',"12' × 16', solid roof",0]]]];
+// kitchen storage as cabinet volume in cubic feet (kitchen_final.py)
+const STORAGE={'':197,'closet':229,'pantry':298,'pantry long':367};
+// Path B shares the front and the new-bath walls with Path A in the model, so those two only show as checked on Path A.
+const checked=(p,id)=>id in p&&!('suite' in p&&(id==='front'||id==='baths'));
+// Check or uncheck one project. Checking also turns on what it needs; unchecking also turns off what needs it. Returns a line saying what else changed.
+const flip=(p,id)=>{const on=!checked(p,id),add=(...k)=>k.forEach(q=>{p[q]=''}),cut=(...k)=>k.forEach(q=>{delete p[q]}),had=q=>checked(p,q);
+  if(id==='suite'){const a=had('front');cut('front','baths','addon','suite');if(on)add('front','baths','suite');return on&&a?'Path B replaces Path A.':''}
+  if(id==='front'||id==='baths'||id==='addon'){const s=['front','baths','addon'],i=s.indexOf(id),b='suite' in p,n=s.filter(had).length;
+    if(b)cut('suite','front','baths');if(on){add(...s.slice(0,i+1));return (b?'Path A replaces Path B. ':'')+(i>n?`A${i+1} builds on ${i-n>1?'A1 and A2':'A'+i}, so ${i-n>1?'they are':'it is'} on too.`:'')}
+    cut(...s.slice(i));return n>i+1?`${n-i>2?'A2 and A3':'A'+n} went off too, since ${n-i>2?'they build':'it builds'} on A${i+1}.`:''}
+  if(id==='long'){if(!on){cut('long');return ''}const m=[had('pantry')?'':'C2',had('garage')?'':'D1'].filter(Boolean),c=had('closet');cut('closet');add('garage','pantry','long');return m.length?`D2 needs ${m.join(' and ')}, so ${m.length>1?'they are':'it is'} on too.${c?' C2 replaces C1.':''}`:''}
+  const l='long' in p;if(!on){cut(id);if(l&&(id==='pantry'||id==='garage')){cut('long');return `D2 went off too, since it needs ${id==='pantry'?'C2':'D1'}.`}return ''}
+  add(id);if(id==='closet'&&'pantry' in p){cut('pantry','long');return 'C1 replaces C2.'+(l?' D2 went off too, since it needs C2.':'')}
+  if(id==='pantry'&&'closet' in p){cut('closet');return 'C2 replaces C1.'}return ''};
 const LAYERS=['roof','trees','fences','sheds','fixtures','furniture','setbacks','house','yard'], TOGGLES=[['roof','Roof',true],['fixtures','Cabinets and fixtures',true],['furniture','Furniture',true],['setbacks','Setback lines',false]];
 const SUNS=[['Morning',[38,-12,32]],['Afternoon',[-34,28,40]]];
 const PAT={'Shingles EW slopes':1,'Shingles NS slopes':2,'Siding':3,'Fence':4,'Front gate':4,'Shed wall':5,'Stone':6,'River rock':7,'Retaining block':8,'Brick':13,'Lawn':9,'Mulch':10,'Gravel':10,'Leaves green':11,'Leaves maple':11,'Leaves plum':11,'Palm fronds':11,'Stucco':12,'Concrete':12,'Driveway':12,'Asphalt':12};
@@ -206,10 +211,10 @@ const start=()=>{
   const apply=()=>{for(const r of recs){const gone=r.cut&&r.cut.some(active);
       r.m.visible=(!r.add||active(r.add))&&!gone}
     const key=o=>Object.keys(o).sort().join();plan=plans.find(p=>key(p.pick)===key(pick));
-    for(const b of document.querySelectorAll('#picks button')){const ids=b.value.split(' ').filter(Boolean),all=IDS[b.dataset.g];b.setAttribute('aria-pressed',all.every(k=>k in pick===ids.includes(k)))}
+    for(const b of document.querySelectorAll('#picks button'))b.setAttribute('aria-checked',checked(pick,b.value))
     history.replaceState(null,'',plan.id==='today'?location.pathname+location.search:'#'+plan.id);$('reset').hidden=plan.id==='today';
-    const tot=SIZE+plan.area,bold=t=>Object.assign(document.createElement('b'),{textContent:t});$('total').replaceChildren(plan.id==='today'?'Today: ':'This mix: ',bold(plan.beds),`, about ${tot.toLocaleString()} sq ft with the garage`+(plan.id==='today'?'. Pick one from each group.':plan.area?`, up from ${SIZE.toLocaleString()}`:', same as today'));
-    $('told').textContent=told;tint();look();
+    const tot=SIZE+plan.area,bold=t=>Object.assign(document.createElement('b'),{textContent:t});$('total').replaceChildren(plan.id==='today'?'Today: ':'This mix: ',bold(plan.beds),`, about ${tot.toLocaleString()} sq ft with the garage`+(plan.id==='today'?'. Check a project to add it.':plan.area?`, up from ${SIZE.toLocaleString()}`:', same as today'));
+    $('told').textContent=told.trim();tint();look();
     // one printable sheet per mix, named by the projects in it
     $('pdf').href='floor-plans/'+plan.id+'.pdf?v='+VER;$('pdfs').href='floor-plans/all-floor-plans.pdf?v='+VER;
     const note=$('note'),say=(h,t)=>{const p=document.createElement('p'),b=document.createElement('b');b.textContent=h+' ';p.append(b,t);note.append(p)},on=projects.filter(p=>p.id in pick),sq=p=>typeof p.area==='number'?p.area:p.area[pick[p.id]]||0;note.replaceChildren();
@@ -220,25 +225,24 @@ const start=()=>{
     renderer.shadowMap.needsUpdate=true;draw()};
   const projects=[],ORDER=['front','baths','garage','suite','addon','patio','closet','pantry','long'];
   // new work in orange: all of it while "Highlight changes" is on, or just the piece picked a moment ago
-  const HOT=new THREE.MeshStandardMaterial({color:0xa82f06,roughness:.95});
-  const tint=()=>{for(const r of recs)r.m.material=r.add&&r.layer!=='furniture'&&!r.mat.endsWith('lass')&&(changes||hot.some(h=>r.add.split('&').includes(h+':')))?HOT:r.own;draw()};
-  const choose=(g,id)=>{const ids=id.split(' ').filter(Boolean),was={...pick};for(const k of IDS[g])delete pick[k];for(const k of ids)pick[k]='';
-    told=settle(pick,g);clearTimeout(choose.t);hot=Object.keys(pick).filter(k=>!(k in was));if(!hot.length)hot=ids.slice(-1);apply();   // flash what this click added
+  const HOT=new THREE.MeshStandardMaterial({color:0xa82f06,roughness:.95}),GREEN=new THREE.MeshStandardMaterial({color:0x2f7a1e,roughness:.95});   // green: the larger baths of Path B
+  const tint=()=>{const lit=h=>changes||hot.includes(h);for(const r of recs)r.m.material='suite' in pick&&lit('suite')&&(r.mat==='Bath floor'||r.add==='suite:'&&r.layer==='fixtures'&&!r.mat.endsWith('lass'))?GREEN:r.add&&r.layer!=='furniture'&&!r.mat.endsWith('lass')&&(changes||hot.some(h=>r.add.split('&').includes(h+':')))?HOT:r.own;draw()};
+  const choose=(id,inside)=>{const was={...pick};told=flip(pick,id);clearTimeout(choose.t);hot=Object.keys(pick).filter(k=>!(k in was));apply();   // flash what this click added
     if(hot.length)choose.t=setTimeout(()=>{hot=[];tint()},2200);if(view!=='3d')return;
     // the camera stays where the person left it; only the roof comes off, for changes inside
-    if(PICKS[g][1].find(c=>c[0]===id)[3]&&groups.roof.visible){lifted=true;show('roof',false)}};
+    if(inside&&checked(pick,id)&&groups.roof.visible){lifted=true;show('roof',false)}};
   const load=p=>{told='';for(const k in pick)delete pick[k];Object.assign(pick,p);hot=[];if(lifted){lifted=false;show('roof',true)}apply()};
   $('reset').onclick=()=>load({});
   [['3d','3D'],['flat','Floor plan']].forEach(([k,n])=>{button('views',n,k==='3d',()=>{view=k;look()}).id='view-'+k});
   const look=()=>{const f=view==='flat';$('flat').hidden=!f;$('nav').hidden=$('tags').hidden=$('how').hidden=f;for(const e of document.querySelectorAll('.only3d'))e.hidden=f;$('legend').hidden=!f;for(const k of ['3d','flat'])$('view-'+k).setAttribute('aria-pressed',view===k);if(f)sheet(plan);draw()};
-  const INKS=[['area','#f6cf9f','New space'],['patio','#d7dfe3','Covered patio'],['thing','#f1ede6'],['furniture','#efe6d8'],['fixtures','#dfe6e8'],['door','#8d867e'],['wall','#4a4540','Existing wall'],['post','#8d867e'],['wallNew','#b4501c','New wall'],['postNew','#b4501c'],['glass','#4f9cc7','Window or glass door']];
+  const INKS=[['area','#f6cf9f','New space'],['bath','#bfdcae','Larger baths'],['patio','#d7dfe3','Covered patio'],['thing','#f1ede6'],['furniture','#efe6d8'],['fixtures','#dfe6e8'],['bathfix','#e1f0d8'],['door','#8d867e'],['wall','#4a4540','Existing wall'],['post','#8d867e'],['wallNew','#b4501c','New wall'],['postNew','#b4501c'],['glass','#4f9cc7','Window or glass door']];
   const sheet=p=>{if($('flat').dataset.id===p.id)return;$('flat').dataset.id=p.id;const N='http://www.w3.org/2000/svg',el=(n,a,to,t)=>{const e=document.createElementNS(N,n);for(const k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;to.append(e);return e},svg=document.createElementNS(N,'svg');
     const S=site,ft=v=>{const i=Math.round(v*12);return `${Math.floor(i/12)}'${i%12}"`};svg.setAttribute('viewBox',`${S.front-2.2} ${S.north-1.6} ${S.rear-S.front+3.4} ${S.south-S.north+3.2}`);svg.setAttribute('role','img');svg.setAttribute('aria-label',`Floor plan, ${p.name}: `+p.rooms.map(r=>r[0]+(r[3]?' '+r[3]:'')).join(', '));
     el('rect',{x:S.front,y:S.north,width:S.rear-S.front,height:S.south-S.north,fill:'#f3f6ef'},svg);
     el('rect',{x:S.wall+1,y:S.north,width:S.rear-S.wall-1,height:S.south-S.north,fill:'#e2e9d6'},svg);el('rect',{x:S.wall,y:S.north,width:1,height:S.south-S.north,fill:'#a89a8a'},svg);
     {const sb=el('g',{class:'setbacks',stroke:'#c46a2d','stroke-width':.12,'stroke-dasharray':'.8 .5',fill:'none'},svg);if(!groups.setbacks.visible)sb.style.display='none';for(const [n,a,v] of S.setbacks){const w=-v;if(a==='x')el('line',{x1:v,x2:v,y1:S.north,y2:S.south},sb);else el('line',{x1:S.front,x2:S.rear,y1:w,y2:w},sb);const t=el('text',{'font-size':.9,stroke:'#fffc','stroke-width':.3,fill:'#a5521c',transform:a==='x'?`translate(${v+.9} ${S.south-9}) rotate(-90)`:`translate(${S.front+6} ${w-.35})`},sb,n+' line')}}
     el('path',{d:p.base,fill:'#f7f4ef'},svg);
-    for(const [k,c] of INKS)if(p.shapes[k]){if(Array.isArray(p.shapes[k])){const g=el('g',{class:k,fill:c,stroke:'#a59c90','stroke-width':.06},svg);if(!groups[k].visible)g.style.display='none';for(const d of p.shapes[k])el('path',{d},g);continue}if(k==='glass')el('path',{d:p.shapes[k],fill:'#fff',stroke:'#fff','stroke-width':.5},svg);el('path',{d:p.shapes[k],fill:c,stroke:k==='thing'?'#b9b1a6':c,'stroke-width':k==='glass'?.2:.06},svg)}
+    for(const [k,c] of INKS)if(p.shapes[k]){const lay=k==='bathfix'?'fixtures':k;if(Array.isArray(p.shapes[k])&&groups[lay]){const g=el('g',{class:lay,fill:c,stroke:k==='bathfix'?'#7d9c6c':'#a59c90','stroke-width':.06},svg);if(!groups[lay].visible)g.style.display='none';for(const d of p.shapes[k])el('path',{d},g);continue}if(k==='glass')el('path',{d:p.shapes[k],fill:'#fff',stroke:'#fff','stroke-width':.5},svg);el('path',{d:[].concat(p.shapes[k]).join(''),fill:c,stroke:k==='thing'?'#b9b1a6':c,'stroke-width':k==='glass'?.2:.06},svg)}
     for(const [n,x,y,s] of p.rooms){const w=s?parseInt(s)+(+(s.match(/^\d+'(\d+)/)?.[1]||0))/12:99,L=n.length*.68>w-.5?n.split(/[ ](?=[^ ]*$)/):[n],D=s&&s.length*.52>w-.4?s.split(' × ').map((t,i)=>i?t:t+' ×'):s?[s]:[],h=L.length*1.4+D.length*1.2;let v=y-h/2+1.1;for(const t of L){el('text',{x,y:v,'font-size':1.3,'font-weight':700},svg,t);v+=1.35}for(const t of D){el('text',{x,y:v-.15,'font-size':1.08},svg,t);v+=1.15}}
     el('rect',{x:S.front,y:S.north,width:S.rear-S.front,height:S.south-S.north,fill:'none',stroke:'#7a6f64','stroke-width':.16,'stroke-dasharray':'1.6 .45 .3 .45'},svg);
     for(const [a,b,c,d] of S.fences)el('line',{x1:a,y1:b,x2:c,y2:d,stroke:'#7b5a3c','stroke-width':.45},svg);
@@ -300,8 +304,8 @@ const start=()=>{
   const bytes=s=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer};
   const build=list=>{for(const r of list){
     if(r.layer==='labels'){projects.push(...r.projects.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id)));plans.push(...r.plans);links=r.links;site=r.site;site.setbacks=r.setbacks;
-      PICKS.forEach(([n,L],g)=>{const f=document.createElement('fieldset'),l=document.createElement('legend'),d=document.createElement('div');d.id='g'+g;l.textContent=n;f.append(l,d);$('picks').append(f);
-        for(const [id,t,sub] of L){const b=button('g'+g,t,false,()=>choose(g,id)),i=document.createElement('i');i.textContent=sub;b.append(i);b.value=id;b.dataset.g=g}});
+      ITEMS.forEach(([n,L],g)=>{const f=document.createElement('fieldset'),l=document.createElement('legend'),d=document.createElement('div');d.id='g'+g;l.textContent=n;f.append(l,d);$('picks').append(f);
+        for(const [id,code,t,sub,inside] of L){const b=button('g'+g,'',false,()=>choose(id,inside)),el=(n,x)=>{const e=document.createElement(n);e.textContent=x;b.append(e)};b.removeAttribute('aria-pressed');b.setAttribute('role','checkbox');b.value=id;el('u','');el('b',code);el('span',t);el('i',sub)}});
       const named=()=>{const h=location.hash.slice(1);return plans.find(p=>p.id===h)?.pick||links[h]};addEventListener('hashchange',()=>{const p=named();if(p)load(p)});Object.assign(pick,named()||{});
       const drops=projects.flatMap(p=>p.drop);for(const [n,x,y,s] of r.rooms){const d=drops.filter(q=>q[0]===n);tag(n,s,at(x,y,3),()=>!d.some(q=>active(q[1])))}for(const p of projects)for(const [n,x,y,s,q] of p.rooms)tag(n,s,at(x,y,3),()=>active(q));
       for(const [n,a,v] of r.setbacks)tag(n,'',a==='x'?at(v,v<0?-34:-12,0):at(n[1]==='0'?-14:-21,v,0),1);continue}
