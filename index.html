@@ -27,7 +27,7 @@ header p{margin:0;font-size:14px;color:var(--soft)}
 #zoom{display:grid;gap:6px}#zoom button{width:44px;padding:0;font-size:22px;line-height:1;display:grid;place-items:center}
 #tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}#tags [hidden]{display:none!important}#tags span{position:absolute;left:0;top:0;padding:3px 7px;border-radius:4px;background:var(--panel);font-size:13px;font-weight:600;line-height:1.2;text-align:center;white-space:nowrap;will-change:transform}#tags span i{display:block;font-style:normal;font-weight:450;font-size:12px;color:var(--soft)}#tags .set{background:#b3261e;color:#fff}
 #picks{display:flex;flex-wrap:wrap;gap:8px 14px;flex:1 1 100%;margin-top:8px}#picks>fieldset>div{display:flex;gap:0}#picks button{display:grid;gap:3px;align-content:center;text-align:left;padding:7px 8px;border-radius:0;margin-left:-1px}#picks button:first-child{border-radius:6px 0 0 6px;margin-left:0}#picks button:last-child{border-radius:0 6px 6px 0}#picks button:hover,#picks button[aria-pressed=true]{z-index:1;position:relative}#picks i{font-style:normal;font-weight:450;font-size:13px;color:var(--soft)}#picks [aria-pressed=true] i{color:inherit}
-#sum{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:15px;margin-top:4px;min-height:32px}#sum b{font-weight:700}#told:empty{display:none}#told{color:var(--acc);font-weight:600}#reset{min-height:32px;padding:0 10px;font-size:13px}
+#sum{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:15px;margin-top:4px;min-height:32px}#sum b{font-weight:700}#told{display:block}#told:empty{display:none}#told{color:var(--acc);font-weight:600}#reset{min-height:32px;padding:0 10px;font-size:13px}
 [hidden]{display:none!important}
 #views{position:absolute;left:14px;top:14px;display:flex;gap:6px;z-index:2}button:disabled{opacity:.5;cursor:default}
 #flat{position:absolute;inset:0;background:#fff;display:grid;grid-template-rows:minmax(0,1fr) auto}#flat svg{width:100%;height:100%;display:block;padding:8px 8px 0}#flat text{font-family:inherit;text-anchor:middle;fill:#241f1b;paint-order:stroke;stroke:#fffc;stroke-width:.3;stroke-linejoin:round}
@@ -48,8 +48,26 @@ small{font-size:13px;color:var(--soft);flex:1 1 100%}
 /* narrow or short screens: the page scrolls and the map keeps its own full row, so wrapped menus never squeeze it */
 @media(max-width:900px),(max-height:600px){html,body{height:auto}body{display:block;overflow:visible}main{height:max(340px,min(68vh,640px));height:max(340px,min(68svh,640px))}footer{height:auto;overflow:visible}}
 @media(max-width:600px){#nav{right:8px;top:8px}#globe{width:96px;height:96px}footer{padding:10px 16px 12px;gap:8px 20px}header{padding:10px 16px}small{flex-basis:100%}}
+#left{display:contents}#show{display:flex;flex-wrap:wrap;gap:10px 28px}#more,#shut,#legend{display:none}
+/* wide screens: options on the left, the map fills the rest, details slide over its right side */
+@media(min-width:901px) and (min-height:601px){
+body{grid-template:100vh/340px minmax(0,1fr);overflow:hidden}
+header{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;padding:0;border-right:1px solid var(--line);min-height:0}
+#left{display:flex;flex-direction:column;gap:10px;flex:1 1 0;min-height:0;overflow-y:auto;padding:14px 16px 12px}#left>*{flex:none}
+h1{font-size:24px}legend{margin-bottom:3px}
+#views{position:static;gap:0}#views button{flex:1;min-height:38px;border-radius:0 6px 6px 0}#views button:first-child{border-radius:6px 0 0 6px;margin-right:-1px}
+#picks{flex-direction:column;flex-wrap:nowrap;gap:8px;margin:0}#picks button{flex:1 1 auto;padding:5px 8px;min-height:42px}
+#show{gap:8px}#show .row{flex-wrap:wrap}#show button{min-height:34px;padding:0 10px;font-size:14px}
+#sum{flex:none;display:flex;gap:8px;margin:0;padding:12px 16px 14px;border-top:1px solid var(--line);line-height:1.35}#sum>div{flex:1 1 100%}#reset,#more{display:block;flex:1 1 auto;min-height:38px;padding:0 10px;font-size:14px}
+footer{position:fixed;z-index:3;right:0;top:0;bottom:0;width:360px;height:auto;display:none;padding:14px 18px 20px;border-left:1px solid var(--line);box-shadow:-6px 0 18px #2a242026}
+.open footer{display:block}.open #nav{right:374px}.open #load{right:380px}
+footer>*{display:block}#shut{display:block;float:right;width:40px;min-height:40px;padding:0;font-size:22px}
+#note{columns:auto;font-size:14px;padding-top:8px}#note p{margin-bottom:10px}footer>small{margin-top:14px}
+#legend{display:block;margin-top:14px}#legend b{font-size:14px}#key{display:grid;justify-content:start;padding:6px 0 0}
+#how{margin-top:14px;font-size:13px}#files a{display:block;margin:6px 0 0}
+#flat svg{padding:8px}}
 </style></head><body>
-<header><h1>House model</h1><p id="how"><span class="mouse">Drag to turn, right-drag to move, scroll to zoom. Double-click a spot to center on it.</span><span class="touch">One finger turns, two fingers move and zoom. Double-tap a spot to center on it.</span></p><div id="picks"></div><div id="sum" aria-live="polite"><span id="total"></span><span id="told"></span><button id="reset" type="button">Back to today</button></div></header>
+<header><div id="left"><h1>House model</h1><p id="how"><span class="mouse">Drag to turn, right-drag to move, scroll to zoom. Double-click a spot to center on it.</span><span class="touch">One finger turns, two fingers move and zoom. Double-tap a spot to center on it.</span></p><div id="picks"></div></div><div id="sum"><div aria-live="polite"><span id="total"></span> <span id="told"></span></div><button id="reset" type="button">Back to today</button><button id="more" type="button" aria-expanded="false" aria-controls="details">Details and downloads</button></div></header>
 <main>
 <canvas id="c" tabindex="0" aria-label="3D model of the house. Drag to orbit, arrow keys to pan, plus and minus to zoom."></canvas>
 <div id="tags" aria-hidden="true"></div>
@@ -58,10 +76,12 @@ small{font-size:13px;color:var(--soft);flex:1 1 100%}
 <div id="nav"><canvas id="globe" tabindex="0" role="application" aria-label="Turn the view. Drag, or use the arrow keys. Click a letter to look from that side."></canvas><span>Drag to turn</span><div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="home" aria-label="Reset the view" title="Reset the view"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 10 10 3l7.5 7M5 8.5V17h10V8.5"/></svg></button></div></div>
 <div id="load" role="status"><span id="msg">Loading the model</span><i><b id="bar"></b></i></div>
 </main>
-<footer>
-<fieldset><legend>Show</legend><div class="row" id="layers"></div></fieldset>
-<fieldset class="only3d"><legend>Sun</legend><div class="row" id="suns"></div></fieldset>
+<footer id="details" aria-label="Details">
+<button id="shut" type="button" aria-label="Close details">&times;</button>
+<div id="show"><fieldset><legend>Show</legend><div class="row" id="layers"></div></fieldset>
+<fieldset class="only3d"><legend>Sun</legend><div class="row" id="suns"></div></fieldset></div>
 <small id="note"></small>
+<div id="legend"><b>Floor plan key</b></div>
 <small>Existing rooms follow a measured floor plan; heights are estimated from photos. Projects are concepts, not engineered; their cabinets and furniture are estimates. </small>
 <small id="files">Download: <a id="pdf" href="floor-plans/all-floor-plans.pdf" download>This floor plan, 8.5 × 11 (PDF)</a> <a id="pdfs" href="floor-plans/all-floor-plans.pdf" download>All 110 floor plans (PDF)</a> <a href="remodel-estimate.xlsx" download>Cost estimate (Excel)</a></small>
 </footer>
@@ -169,7 +189,7 @@ const start=()=>{
   ctl.addEventListener('change',draw); ctl.addEventListener('start',()=>{tween=null});
   let plan=null,links={},site=null,hot=[],changes=false,lifted=false,told='',view='3d';const pick={},plans=[];const recs=[];
   const groups={}; for(const k of LAYERS){groups[k]=new THREE.Group();scene.add(groups[k])}
-  const still=matchMedia('(prefers-reduced-motion: reduce)');
+  const wide=matchMedia('(min-width:901px) and (min-height:601px)'),still=matchMedia('(prefers-reduced-motion: reduce)');
   const fit=()=>{const w=main.clientWidth,h=main.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;
     cam.fov=Math.min(78,Math.max(38,2*Math.atan(Math.tan(31*Math.PI/180)/cam.aspect)*180/Math.PI));cam.updateProjectionMatrix();draw()};
   const ro=new ResizeObserver(fit); ro.observe(main); fit();
@@ -213,7 +233,7 @@ const start=()=>{
   const load=p=>{told='';for(const k in pick)delete pick[k];Object.assign(pick,p);hot=[];if(lifted){lifted=false;show('roof',true)}apply()};
   $('reset').onclick=()=>load({});
   [['3d','3D'],['flat','Floor plan']].forEach(([k,n])=>{button('views',n,k==='3d',()=>{view=k;look()}).id='view-'+k});
-  const look=()=>{const f=view==='flat';$('flat').hidden=!f;$('nav').hidden=$('tags').hidden=$('how').hidden=f;for(const e of document.querySelectorAll('.only3d'))e.hidden=f;for(const k of ['3d','flat'])$('view-'+k).setAttribute('aria-pressed',view===k);if(f)sheet(plan);draw()};
+  const look=()=>{const f=view==='flat';$('flat').hidden=!f;$('nav').hidden=$('tags').hidden=$('how').hidden=f;for(const e of document.querySelectorAll('.only3d'))e.hidden=f;$('legend').hidden=!f;for(const k of ['3d','flat'])$('view-'+k).setAttribute('aria-pressed',view===k);if(f)sheet(plan);draw()};
   const INKS=[['area','#f6cf9f','New space'],['patio','#d7dfe3','Covered patio'],['thing','#f1ede6'],['furniture','#efe6d8'],['fixtures','#dfe6e8'],['door','#8d867e'],['wall','#4a4540','Existing wall'],['post','#8d867e'],['wallNew','#b4501c','New wall'],['postNew','#b4501c'],['glass','#4f9cc7','Window or glass door']];
   const sheet=p=>{if($('flat').dataset.id===p.id)return;$('flat').dataset.id=p.id;const N='http://www.w3.org/2000/svg',el=(n,a,to,t)=>{const e=document.createElementNS(N,n);for(const k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;to.append(e);return e},svg=document.createElementNS(N,'svg');
     const S=site,ft=v=>{const i=Math.round(v*12);return `${Math.floor(i/12)}'${i%12}"`};svg.setAttribute('viewBox',`${S.front-2.2} ${S.north-1.6} ${S.rear-S.front+3.4} ${S.south-S.north+3.2}`);svg.setAttribute('role','img');svg.setAttribute('aria-label',`Floor plan, ${p.name}: `+p.rooms.map(r=>r[0]+(r[3]?' '+r[3]:'')).join(', '));
@@ -237,7 +257,15 @@ const start=()=>{
     const st=el('text',{'font-size':1,transform:`translate(${S.front-1} 0) rotate(-90)`,x:-22,y:0},svg,'Street');st.style.fill='#665a50';
     const na=el('g',{transform:`translate(${S.rear-2.6} ${S.north+1.8})`,fill:'#4a4540'},svg);el('path',{d:'M0-1.6L.8.6L0 .1L-.8.6Z'},na);el('text',{y:1.9,'font-size':1,'font-weight':700},na,'N');
     const key=document.createElement('div');key.id='key';for(const [c,t,h] of [['#7b5a3c','Fence',.45],['#7a6f64','Lot line (traced from an aerial, ±1–2 ft)',.16],['#a89a8a','Retaining wall',1],['#2f6f9a','Distance to lot line',.16]]){const a=document.createElement('span'),i=document.createElement('i');i.style.background=c;i.style.height=Math.max(2,h*8)+'px';a.append(i,t);key.append(a)}for(const [k,c,t] of INKS)if(t&&p.shapes[k]){const a=document.createElement('span'),i=document.createElement('i');i.style.background=c;a.append(i,t);key.append(a)}
-    $('flat').replaceChildren(svg,key)};
+    $('key')?.remove();$('flat').replaceChildren(svg);$(wide.matches?'legend':'flat').append(key)};
+  // wide screens keep every control in the left sidebar and the reading matter in the details panel; small ones keep the stacked page
+  const arrange=()=>{const w=wide.matches;if(w){$('left').querySelector('h1').after($('views'));$('left').append($('show'));$('legend').after($('how'))}else{main.insertBefore($('views'),$('nav'));$('shut').after($('show'));$('left').querySelector('h1').after($('how'));details(false)}
+    if($('key'))$(w?'legend':'flat').append($('key'))};
+  const details=on=>{document.body.classList.toggle('open',on);$('more').setAttribute('aria-expanded',on)};
+  $('more').onclick=()=>{const on=!document.body.classList.contains('open');details(on);if(on)$('shut').focus()};
+  $('shut').onclick=()=>{details(false);$('more').focus()};
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('open'))$('shut').onclick()});
+  wide.addEventListener('change',arrange);arrange();
   const setSun=i=>{sun.position.set(...[0,2,1].map(a=>SUNS[i][1][a])).multiplyScalar(1.1);sun.target.position.set(0,0,0);renderer.shadowMap.needsUpdate=true;[...$('suns').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));draw()};
   button('layers','Highlight changes',false,b=>{changes=!changes;b.setAttribute('aria-pressed',changes);tint()}).className='only3d';
   SUNS.forEach(([n],i)=>{button('suns',n,false,()=>setSun(i)).id='sun-'+i}); setSun(1);
