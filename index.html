@@ -83,14 +83,14 @@ footer>*{display:block}#shut{display:block;float:right;width:40px;min-height:40p
 <small id="note"></small>
 <div id="legend"><b>Floor plan key</b></div>
 <small>Existing rooms follow a measured floor plan; heights are estimated from photos. Projects are concepts, not engineered; their cabinets and furniture are estimates. </small>
-<small id="files">Download: <a id="pdf" href="floor-plans/all-floor-plans.pdf" download>This floor plan, 8.5 × 11 (PDF)</a> <a id="pdfs" href="floor-plans/all-floor-plans.pdf" download>All 50 floor plans (PDF)</a> <a href="remodel-estimate.xlsx" download>Cost estimate (Excel)</a></small>
+<small id="files">Download: <a id="pdf" href="floor-plans/all-floor-plans.pdf" download>This floor plan, 8.5 × 11 (PDF)</a> <a id="pdfs" href="floor-plans/all-floor-plans.pdf" download>All 70 floor plans (PDF)</a> <a href="remodel-estimate.xlsx" download>Cost estimate (Excel)</a></small>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>
 <script>
 {
-const VER='89b6b488';
-const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=3431120;
+const VER='343b80f6';
+const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=3828871;
 const fail=t=>{$('msg').textContent=t;$('bar').parentNode.hidden=true};
 // feet in the model's own frame (x east, y north, z up) to scene metres
 const at=(x,y,z)=>new THREE.Vector3((x-36.5)*FT,z*FT,-(y+21)*FT);
@@ -100,12 +100,12 @@ const PICKS=[['Front',[['','As is','Narrow entry',0],['front','New front','2 bed
  ['Garage',[['','As is','23 ft deep',0],['garage','Forward','To 20 ft line',0]]],
  ['Master bedroom',[['','As is',"12' × 14'",0],['addon','New bedroom','Same new baths',1],['suite','Full suite','Bigger baths',1]]],
  ['Patio',[['','As is','Open',0],['patio','Roof kit',"12' × 16'",0]]],
- ['Kitchen',[['','As is','Half walls',0],['pantry','Pantry','Walk-in',1],['pantry long','Longer','Pantry, island',1]]]];
+ ['Kitchen',[['','As is','Half walls',0],['closet','Pantry','Closet',1],['pantry','Pantry','Walk-in',1],['pantry long','Longer','Pantry, island',1]]]];
 // every project a group can turn on, and kitchen storage as cabinet volume in cubic feet (kitchen_final.py)
-const IDS=PICKS.map(p=>[...new Set(p[1].flatMap(c=>c[0].split(' ')).filter(Boolean))]), STORAGE={'':197,'pantry':298,'pantry long':367};
+const IDS=PICKS.map(p=>[...new Set(p[1].flatMap(c=>c[0].split(' ')).filter(Boolean))]), STORAGE={'':197,'closet':229,'pantry':298,'pantry long':367};
 // Some choices need another one. Turn that on (or step back) and say so, so every click works.
 const settle=(p,g)=>{const has=k=>k in p,said=[];
-  if(has('long')&&!has('garage')){if(g===1){delete p.long;said.push('The longer kitchen needs the garage forward, so the kitchen went back to the pantry.')}else{p.garage='';said.push('The garage moved forward too. The longer kitchen needs that space.')}}
+  if(has('long')&&!has('garage')){if(g===1){delete p.long;said.push('The longer kitchen needs the garage forward, so the kitchen went back to the walk-in pantry.')}else{p.garage='';said.push('The garage moved forward too. The longer kitchen needs that space.')}}
   if((has('addon')||has('suite'))&&!has('baths')){if(g===0){delete p.addon;delete p.suite;said.push('The new masters build on the new front and baths, so the master went back to as is.')}else{p.front=p.baths='';said.push('The new front and baths turned on too. This master builds on them.')}}
   return said.join(' ')};
 const LAYERS=['roof','trees','fences','sheds','fixtures','furniture','setbacks','house','yard'], TOGGLES=[['roof','Roof',true],['fixtures','Cabinets and fixtures',true],['furniture','Furniture',true],['setbacks','Setback lines',false]];
@@ -216,9 +216,9 @@ const start=()=>{
     if(!on.length)say('The house today.',`About ${SIZE.toLocaleString()} sq ft with the garage, ${Math.round(SIZE/LOT*100)}% of the lot.`);
     else{for(const p of on){const n=p.notes[Object.keys(p.notes).find(k=>k&&k in pick)||''];if(n)say(p.short+(sq(p)?` adds about ${sq(p)} sq ft.`:'.'),n)}   // a note can have a version for when another project is on
       {const t=SIZE+on.reduce((a,p)=>a+sq(p),0),f=t/LOT*100;say(`Total about ${t.toLocaleString()} sq ft, ${f.toFixed(1)}% of the lot.`,f>35?'That looks over the 35% limit; check with the city.':'The limit looks like 35%, about 3,000 sq ft. Confirm with the city.')}}
-    {const k='long' in pick?'pantry long':'pantry' in pick?'pantry':'';if(k)say('Kitchen storage',`goes up about ${Math.round((STORAGE[k]/STORAGE['']-1)*20)*5}% from today, counting the pantry and the dining cabinets. Today's sizes are estimates.`)}
+    {const k='long' in pick?'pantry long':'pantry' in pick?'pantry':'closet' in pick?'closet':'';if(k)say('Kitchen storage',`goes up about ${Math.round((STORAGE[k]/STORAGE['']-1)*20)*5}% from today, counting the pantry and the dining cabinets. Today's sizes are estimates.`)}
     renderer.shadowMap.needsUpdate=true;draw()};
-  const projects=[],ORDER=['front','baths','garage','suite','addon','patio','pantry','long'];
+  const projects=[],ORDER=['front','baths','garage','suite','addon','patio','closet','pantry','long'];
   // new work in orange: all of it while "Highlight changes" is on, or just the piece picked a moment ago
   const HOT=new THREE.MeshStandardMaterial({color:0xa82f06,roughness:.95});
   const tint=()=>{for(const r of recs)r.m.material=r.add&&r.layer!=='furniture'&&!r.mat.endsWith('lass')&&(changes||hot.some(h=>r.add.split('&').includes(h+':')))?HOT:r.own;draw()};
