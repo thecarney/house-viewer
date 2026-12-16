@@ -89,24 +89,24 @@ footer>*{display:block}#shut{display:block;float:right;width:40px;min-height:40p
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>
 <script>
 {
-const VER='e1b5ff21';
-const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=3682641;
+const VER='029d27f1';
+const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=3682625;
 const fail=t=>{$('msg').textContent=t;$('bar').parentNode.hidden=true};
 // feet in the model's own frame (x east, y north, z up) to scene metres
 const at=(x,y,z)=>new THREE.Vector3((x-36.5)*FT,z*FT,-(y+21)*FT);
 const HOME=[[-66,-58,40],[12,-24,0]];
 // the menu: [project id, code, name, small print, 1 if the change is inside so the roof has to come off to see it]. Must match combos() in floor_plans.py
-const ITEMS=[['Bedrooms and baths: pick A, B or both',[['front','A','New bedrooms','New bed 1, office, den, bigger Bed 2',0],['baths','B','Upgraded bathrooms','Both baths larger, two sinks each',1]]],
- ['Or all of it in one job',[['suite','C','All beds and baths','A, a new master bedroom and the largest master bath (green)',1]]],
+const ITEMS=[['Bedrooms and baths: pick A, B or both',[['baths','A','Upgraded bathrooms','Both baths larger, two sinks each',1],['front','B','New bedrooms','New bed 1, office, den, bigger Bed 2',0]]],
+ ['Or all of it in one job',[['suite','C','All beds and baths','B, a new master bedroom and the largest master bath (green)',1]]],
  ['Other projects',[['closet','D1','Pantry closet','Only the water heater moves',1],['pantry','D2','Walk-in pantry','Furnace and water heater move',1],['garage','E','Garage bump-out','To the 20 ft line',0],['long','F','Longer kitchen','Needs D2 and E',1],['patio','G','Patio pergola',"12' × 16', solid roof",0]]]];
 // kitchen storage as cabinet volume in cubic feet (kitchen_final.py)
 const STORAGE={'':197,'closet':229,'pantry':298,'pantry long':367};
-// C is built with A's front, so A only shows as checked when C is off.
+// C is built with B's front, so B only shows as checked when C is off.
 const checked=(p,id)=>id in p&&!('suite' in p&&id==='front');
 // Check or uncheck one project. Checking also turns on what it needs; unchecking also turns off what needs it. Returns a line saying what else changed.
 const flip=(p,id)=>{const on=!checked(p,id),add=(...k)=>k.forEach(q=>{p[q]=''}),cut=(...k)=>k.forEach(q=>{delete p[q]}),had=q=>checked(p,q);
-  if(id==='suite'){const a=['front','baths'].filter(had).map(k=>k==='front'?'A':'B');cut('front','baths','suite');if(on)add('front','suite');return on&&a.length?`C replaces ${a.join(' and ')}.`:''}
-  if(id==='front'||id==='baths'){if(!on){cut(id);return ''}const c='suite' in p;if(c)cut('suite','front');add(id);return c?`${id==='front'?'A':'B'} replaces C.`:''}
+  if(id==='suite'){const a=['baths','front'].filter(had).map(k=>k==='baths'?'A':'B');cut('front','baths','suite');if(on)add('front','suite');return on&&a.length?`C replaces ${a.join(' and ')}.`:''}
+  if(id==='front'||id==='baths'){if(!on){cut(id);return ''}const c='suite' in p;if(c)cut('suite','front');add(id);return c?`${id==='baths'?'A':'B'} replaces C.`:''}
   if(id==='long'){if(!on){cut('long');return ''}const m=[had('pantry')?'':'D2',had('garage')?'':'E'].filter(Boolean),c=had('closet');cut('closet');add('garage','pantry','long');return m.length?`F needs ${m.join(' and ')}, so ${m.length>1?'they are':'it is'} on too.${c?' D2 replaces D1.':''}`:''}
   const l='long' in p;if(!on){cut(id);if(l&&(id==='pantry'||id==='garage')){cut('long');return `F went off too, since it needs ${id==='pantry'?'D2':'E'}.`}return ''}
   add(id);if(id==='closet'&&'pantry' in p){cut('pantry','long');return 'D1 replaces D2.'+(l?' F went off too, since it needs D2.':'')}
