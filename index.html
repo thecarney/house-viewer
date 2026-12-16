@@ -83,32 +83,36 @@ footer>*{display:block}#shut{display:block;float:right;width:40px;min-height:40p
 <small id="note"></small>
 <div id="legend"><b>Floor plan key</b></div>
 <small>Existing rooms follow a measured floor plan; heights are estimated from photos. Projects are concepts, not engineered; their cabinets and furniture are estimates. </small>
-<small id="files">Download: <a id="pdf" href="floor-plans/all-floor-plans.pdf" download>This floor plan, 8.5 × 11 (PDF)</a> <a id="pdfs" href="floor-plans/all-floor-plans.pdf" download>All 70 floor plans (PDF)</a> <a href="remodel-estimate.xlsx" download>Cost estimate (Excel)</a></small>
+<small id="files">Download: <a id="pdf" href="floor-plans/all-floor-plans.pdf" download>This floor plan, 8.5 × 11 (PDF)</a> <a id="pdfs" href="floor-plans/all-floor-plans.pdf" download>All 140 floor plans (PDF)</a> <a href="remodel-estimate.xlsx" download>Cost estimate (Excel)</a></small>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>
 <script>
 {
-const VER='a9af4398';
-const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=3760328;
+const VER='36fbdcec';
+const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=5107427;
 const fail=t=>{$('msg').textContent=t;$('bar').parentNode.hidden=true};
 // feet in the model's own frame (x east, y north, z up) to scene metres
 const at=(x,y,z)=>new THREE.Vector3((x-36.5)*FT,z*FT,-(y+21)*FT);
 const HOME=[[-66,-58,40],[12,-24,0]];
 // the menu: [project id, code, name, small print, 1 if the change is inside so the roof has to come off to see it]. Must match combos() in floor_plans.py
-const ITEMS=[['Path A: south half of the house, phased',[['front','A1','Two-bedroom addition','New bed 1, new office, and a den',0],['baths','A2','Reconfigure bathrooms','Bath 1 and the master bath rebuilt',1],['addon','A3','Master bedroom addition','Old bedroom becomes the closet',1]]],
- ['Path B: south half of the house, all at once',[['suite','B','A1 and A3, with larger baths','Larger baths show in green',1]]],
- ['Other projects',[['closet','C1','Pantry closet','Only the water heater moves',1],['pantry','C2','Walk-in pantry','Furnace and water heater move',1],['garage','D1','Garage bump-out','To the 20 ft line',0],['long','D2','Longer kitchen','Needs C2 and D1',1],['patio','E1','Patio pergola',"12' × 16', solid roof",0]]]];
+const ITEMS=[['Path A: south half of the house, phased',[['front','A1','Two-bedroom addition','New bed 1, new office, and a den',0],['baths','A2','Reconfigure bathrooms','Both baths grow into the linen closet',1],['addon','A3','Master bedroom addition','Old bedroom becomes the closet',1]]],
+ ['Path B: south half of the house, all at once',[['suite','B','A1 and A3, with a larger master bath','Larger master bath shows in green',1]]],
+ ['Other projects',[['closet','C1','Pantry closet','Only the water heater moves',1],['pantry','C2','Walk-in pantry','Furnace and water heater move',1],['garage','D1','Garage bump-out','To the 20 ft line',0],['long','D2','Longer kitchen','Needs C2 and D1',1],['patio','E1','Patio pergola',"12' × 16', solid roof",0],['bed2','F1','Bigger Bed 2','Plus den built-ins and a linen closet',0]]]];
 // kitchen storage as cabinet volume in cubic feet (kitchen_final.py)
 const STORAGE={'':197,'closet':229,'pantry':298,'pantry long':367};
 // Path B shares the front and the new-bath walls with Path A in the model, so those two only show as checked on Path A.
 const checked=(p,id)=>id in p&&!('suite' in p&&(id==='front'||id==='baths'));
 // Check or uncheck one project. Checking also turns on what it needs; unchecking also turns off what needs it. Returns a line saying what else changed.
 const flip=(p,id)=>{const on=!checked(p,id),add=(...k)=>k.forEach(q=>{p[q]=''}),cut=(...k)=>k.forEach(q=>{delete p[q]}),had=q=>checked(p,q);
-  if(id==='suite'){const a=had('front');cut('front','baths','addon','suite');if(on)add('front','baths','suite');return on&&a?'Path B replaces Path A.':''}
-  if(id==='front'||id==='baths'||id==='addon'){const s=['front','baths','addon'],i=s.indexOf(id),b='suite' in p,n=s.filter(had).length;
-    if(b)cut('suite','front','baths');if(on){add(...s.slice(0,i+1));return (b?'Path A replaces Path B. ':'')+(i>n?`A${i+1} builds on ${i-n>1?'A1 and A2':'A'+i}, so ${i-n>1?'they are':'it is'} on too.`:'')}
-    cut(...s.slice(i));return n>i+1?`${n-i>2?'A2 and A3':'A'+n} went off too, since ${n-i>2?'they build':'it builds'} on A${i+1}.`:''}
+  if(id==='suite'){const a=had('front')||had('baths');const b2=!on&&'bed2' in p;cut('front','baths','addon','suite');if(on)add('front','baths','suite');if(b2)cut('bed2');return on&&a?'Path B replaces Path A.':b2?'F1 went off too, since it needs A1 or Path B.':''}
+  if(id==='front'||id==='baths'||id==='addon'){const m=[];
+    if(on){if('suite' in p){cut('suite','front','baths');m.push('Path A replaces Path B.')}
+      const n=id==='addon'?['front','baths'].filter(k=>!(k in p)):[];add(...n,id);if(n.length)m.push(`A3 builds on ${n.length>1?'A1 and A2, so they are':(n[0]==='front'?'A1':'A2')+', so it is'} on too.`)}
+    else{cut(id);if(id!=='addon'&&'addon' in p){cut('addon');m.push(`A3 went off too, since it builds on ${id==='front'?'A1':'A2'}.`)}}
+    if('bed2' in p&&!('front' in p)){cut('bed2');m.push('F1 went off too, since it needs A1 or Path B.')}
+    return m.join(' ')}
+  if(id==='bed2'){if(!on){cut('bed2');return ''}const a='front' in p;add('front','bed2');return a?'':'F1 needs A1, so it is on too.'}
   if(id==='long'){if(!on){cut('long');return ''}const m=[had('pantry')?'':'C2',had('garage')?'':'D1'].filter(Boolean),c=had('closet');cut('closet');add('garage','pantry','long');return m.length?`D2 needs ${m.join(' and ')}, so ${m.length>1?'they are':'it is'} on too.${c?' C2 replaces C1.':''}`:''}
   const l='long' in p;if(!on){cut(id);if(l&&(id==='pantry'||id==='garage')){cut('long');return `D2 went off too, since it needs ${id==='pantry'?'C2':'D1'}.`}return ''}
   add(id);if(id==='closet'&&'pantry' in p){cut('pantry','long');return 'C1 replaces C2.'+(l?' D2 went off too, since it needs C2.':'')}
@@ -223,10 +227,10 @@ const start=()=>{
       {const t=SIZE+on.reduce((a,p)=>a+sq(p),0),f=t/LOT*100;say(`Total about ${t.toLocaleString()} sq ft, ${f.toFixed(1)}% of the lot.`,f>35?'That looks over the 35% limit; check with the city.':'The limit looks like 35%, about 3,000 sq ft. Confirm with the city.')}}
     {const k='long' in pick?'pantry long':'pantry' in pick?'pantry':'closet' in pick?'closet':'';if(k)say('Kitchen storage',`goes up about ${Math.round((STORAGE[k]/STORAGE['']-1)*20)*5}% from today, counting the pantry and the dining cabinets. Today's sizes are estimates.`)}
     renderer.shadowMap.needsUpdate=true;draw()};
-  const projects=[],ORDER=['front','baths','garage','suite','addon','patio','closet','pantry','long'];
+  const projects=[],ORDER=['front','baths','garage','suite','addon','patio','closet','pantry','long','bed2'];
   // new work in orange: all of it while "Highlight changes" is on, or just the piece picked a moment ago
-  const HOT=new THREE.MeshStandardMaterial({color:0xa82f06,roughness:.95}),GREEN=new THREE.MeshStandardMaterial({color:0x2f7a1e,roughness:.95});   // green: the larger baths of Path B
-  const tint=()=>{const lit=h=>changes||hot.includes(h);for(const r of recs)r.m.material='suite' in pick&&lit('suite')&&(r.mat==='Bath floor'||r.add==='suite:'&&r.layer==='fixtures'&&!r.mat.endsWith('lass'))?GREEN:r.add&&r.layer!=='furniture'&&!r.mat.endsWith('lass')&&(changes||hot.some(h=>r.add.split('&').includes(h+':')))?HOT:r.own;draw()};
+  const HOT=new THREE.MeshStandardMaterial({color:0xa82f06,roughness:.95}),GREEN=new THREE.MeshStandardMaterial({color:0x2f7a1e,roughness:.95});   // green: the larger master bath of Path B
+  const tint=()=>{const lit=h=>changes||hot.includes(h);for(const r of recs)r.m.material='suite' in pick&&lit('suite')&&r.add==='suite:'&&(r.mat==='Bath floor'||r.layer==='fixtures'&&!r.mat.endsWith('lass'))?GREEN:r.add&&r.layer!=='furniture'&&!r.mat.endsWith('lass')&&(changes||hot.some(h=>r.add.split('&').includes(h+':')))?HOT:r.own;draw()};
   const choose=(id,inside)=>{const was={...pick};told=flip(pick,id);clearTimeout(choose.t);hot=Object.keys(pick).filter(k=>!(k in was));apply();   // flash what this click added
     if(hot.length)choose.t=setTimeout(()=>{hot=[];tint()},2200);if(view!=='3d')return;
     // the camera stays where the person left it; only the roof comes off, for changes inside
@@ -235,7 +239,7 @@ const start=()=>{
   $('reset').onclick=()=>load({});
   [['3d','3D'],['flat','Floor plan']].forEach(([k,n])=>{button('views',n,k==='3d',()=>{view=k;look()}).id='view-'+k});
   const look=()=>{const f=view==='flat';$('flat').hidden=!f;$('nav').hidden=$('tags').hidden=$('how').hidden=f;for(const e of document.querySelectorAll('.only3d'))e.hidden=f;$('legend').hidden=!f;for(const k of ['3d','flat'])$('view-'+k).setAttribute('aria-pressed',view===k);if(f)sheet(plan);draw()};
-  const INKS=[['area','#f6cf9f','New space'],['bath','#bfdcae','Larger baths'],['patio','#d7dfe3','Covered patio'],['thing','#f1ede6'],['furniture','#efe6d8'],['fixtures','#dfe6e8'],['bathfix','#e1f0d8'],['door','#8d867e'],['wall','#4a4540','Existing wall'],['post','#8d867e'],['wallNew','#b4501c','New wall'],['postNew','#b4501c'],['glass','#4f9cc7','Window or glass door']];
+  const INKS=[['area','#f6cf9f','New space'],['bath','#bfdcae','Larger master bath'],['patio','#d7dfe3','Covered patio'],['thing','#f1ede6'],['furniture','#efe6d8'],['fixtures','#dfe6e8'],['bathfix','#e1f0d8'],['door','#8d867e'],['wall','#4a4540','Existing wall'],['post','#8d867e'],['wallNew','#b4501c','New wall'],['postNew','#b4501c'],['glass','#4f9cc7','Window or glass door']];
   const sheet=p=>{if($('flat').dataset.id===p.id)return;$('flat').dataset.id=p.id;const N='http://www.w3.org/2000/svg',el=(n,a,to,t)=>{const e=document.createElementNS(N,n);for(const k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;to.append(e);return e},svg=document.createElementNS(N,'svg');
     const S=site,ft=v=>{const i=Math.round(v*12);return `${Math.floor(i/12)}'${i%12}"`};svg.setAttribute('viewBox',`${S.front-2.2} ${S.north-1.6} ${S.rear-S.front+3.4} ${S.south-S.north+3.2}`);svg.setAttribute('role','img');svg.setAttribute('aria-label',`Floor plan, ${p.name}: `+p.rooms.map(r=>r[0]+(r[3]?' '+r[3]:'')).join(', '));
     el('rect',{x:S.front,y:S.north,width:S.rear-S.front,height:S.south-S.north,fill:'#f3f6ef'},svg);
