@@ -1,6 +1,6 @@
 # House viewer
 
-A 3D model for comparing a house as it is today with remodel ideas. It opens on the house today. Check the projects to add. Path A remodels the south half in three phases (A1 to A3). Path B does it all at once, with a larger master bath. The other projects (C1 to E1) go with either path. That makes 84 mixes. Checking a project also checks what it needs. What you picked turns orange for a moment, with Path B's larger master bath in green, and the view stays where you left it. The roof comes off for changes inside. Switch between 3D and the floor plan. Each mix has its own link.
+A 3D model for comparing a house as it is today with remodel ideas. It opens on the house today. Check the projects to add. Project A adds bedrooms at the front, B rebuilds both bathrooms, and C does all of it in one job, with a new master bedroom and the largest master bath. A and B can be built alone or together. The other projects (D1 to G) go with any of them. That makes 70 mixes. Checking a project also checks what it needs. What you picked turns orange for a moment, with C's larger master bath in green, and the view stays where you left it. The roof comes off for changes inside. Switch between 3D and the floor plan. Each mix has its own link.
 
 The ideas are concepts, not engineered plans.
 
