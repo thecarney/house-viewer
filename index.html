@@ -89,15 +89,15 @@ footer>*{display:block}#shut{display:block;float:right;width:40px;min-height:40p
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>
 <script>
 {
-const VER='eb0010b0';
-const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=3671268;
+const VER='e79b6101';
+const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=4203493;
 const fail=t=>{$('msg').textContent=t;$('bar').parentNode.hidden=true};
 // feet in the model's own frame (x east, y north, z up) to scene metres
 const at=(x,y,z)=>new THREE.Vector3((x-36.5)*FT,z*FT,-(y+21)*FT);
 const HOME=[[-66,-58,40],[12,-24,0]];
 // the menu: [project id, code, name, small print, 1 if the change is inside so the roof has to come off to see it]. Must match combos() in floor_plans.py
-const ITEMS=[['Bedrooms and baths: pick A, B or both',[['baths','A','Upgraded bathrooms','Both baths larger, two sinks each',1],['front','B','New bedrooms','New bed 1, office, den, bigger Bed 2',0]]],
- ['Or all of it in one job',[['suite','C','All beds and baths','B, a new master bedroom and the largest master bath (green)',1]]],
+const ITEMS=[['Lead plan: office first, then bathrooms',[['office','H','Backyard office','12\' × 14\'. Frees up Bed 1',0],['baths','A','Upgraded bathrooms','Both baths larger, two sinks each',1]]],
+ ['Larger options, for someday',[['front','B','New bedrooms','New bed 1, office, den, bigger Bed 2. Alone or with A',0],['suite','C','All beds and baths','B, a new master bedroom and the largest master bath (green)',1]]],
  ['Other projects',[['closet','D1','Pantry closet','Only the water heater moves',1],['pantry','D2','Walk-in pantry','Furnace and water heater move',1],['garage','E','Garage bump-out','To the 20 ft line',0],['long','F','Longer kitchen','Needs D2 and E',1],['patio','G','Patio pergola',"12' × 16', solid roof",0]]]];
 // kitchen storage as cabinet volume in cubic feet (kitchen_final.py)
 const STORAGE={'':197,'closet':229,'pantry':298,'pantry long':367};
@@ -105,8 +105,9 @@ const STORAGE={'':197,'closet':229,'pantry':298,'pantry long':367};
 const checked=(p,id)=>id in p&&!('suite' in p&&id==='front');
 // Check or uncheck one project. Checking also turns on what it needs; unchecking also turns off what needs it. Returns a line saying what else changed.
 const flip=(p,id)=>{const on=!checked(p,id),add=(...k)=>k.forEach(q=>{p[q]=''}),cut=(...k)=>k.forEach(q=>{delete p[q]}),had=q=>checked(p,q);
-  if(id==='suite'){const a=['baths','front'].filter(had).map(k=>k==='baths'?'A':'B');cut('front','baths','suite');if(on)add('front','suite');return on&&a.length?`C replaces ${a.join(' and ')}.`:''}
-  if(id==='front'||id==='baths'){if(!on){cut(id);return ''}const c='suite' in p;if(c)cut('suite','front');add(id);return c?`${id==='baths'?'A':'B'} replaces C.`:''}
+  if(id==='suite'){const a=['baths','front','office'].filter(had).map(k=>({baths:'A',front:'B',office:'H'})[k]);cut('front','baths','suite','office');if(on)add('front','suite');return on&&a.length?`C replaces ${a.join(' and ')}.`:''}
+  if(id==='front'||id==='baths'){if(!on){cut(id);return ''}const c='suite' in p,h=id==='front'&&had('office');if(h)cut('office');if(c)cut('suite','front');add(id);if(h)return 'B has its own office, so it replaces H.';return c?`${id==='baths'?'A':'B'} replaces C.`:''}
+  if(id==='office'&&on){const c='suite' in p?'C':'front' in p?'B':'';cut('suite','front');add(id);return c?`H replaces ${c}.`:''}
   if(id==='long'){if(!on){cut('long');return ''}const m=[had('pantry')?'':'D2',had('garage')?'':'E'].filter(Boolean),c=had('closet');cut('closet');add('garage','pantry','long');return m.length?`F needs ${m.join(' and ')}, so ${m.length>1?'they are':'it is'} on too.${c?' D2 replaces D1.':''}`:''}
   const l='long' in p;if(!on){cut(id);if(l&&(id==='pantry'||id==='garage')){cut('long');return `F went off too, since it needs ${id==='pantry'?'D2':'E'}.`}return ''}
   add(id);if(id==='closet'&&'pantry' in p){cut('pantry','long');return 'D1 replaces D2.'+(l?' F went off too, since it needs D2.':'')}
@@ -222,7 +223,7 @@ const start=()=>{
       {const t=SIZE+on.reduce((a,p)=>a+sq(p),0),f=t/LOT*100;say(`Total about ${t.toLocaleString()} sq ft, ${f.toFixed(1)}% of the lot.`,f>35?'That looks over the 35% limit; check with the city.':'The limit looks like 35%, about 3,000 sq ft. Confirm with the city.')}}
     {const k='long' in pick?'pantry long':'pantry' in pick?'pantry':'closet' in pick?'closet':'';if(k)say('Kitchen storage',`goes up about ${Math.round((STORAGE[k]/STORAGE['']-1)*20)*5}% from today, counting the pantry and the dining cabinets. Today's sizes are estimates.`)}
     renderer.shadowMap.needsUpdate=true;draw()};
-  const projects=[],ORDER=['front','baths','garage','suite','patio','closet','pantry','long'];
+  const projects=[],ORDER=['front','baths','garage','suite','patio','closet','pantry','long','office'];
   // new work in orange: all of it while "Highlight changes" is on, or just the piece picked a moment ago
   const HOT=new THREE.MeshStandardMaterial({color:0xa82f06,roughness:.95}),GREEN=new THREE.MeshStandardMaterial({color:0x2f7a1e,roughness:.95});   // green: the larger master bath of C
   const tint=()=>{const lit=h=>changes||hot.includes(h);for(const r of recs)r.m.material='suite' in pick&&lit('suite')&&r.add==='suite:'&&(r.mat==='Bath floor'||r.layer==='fixtures'&&!r.mat.endsWith('lass'))?GREEN:r.add&&r.layer!=='furniture'&&!r.mat.endsWith('lass')&&(changes||hot.some(h=>r.add.split('&').includes(h+':')))?HOT:r.own;draw()};
