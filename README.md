@@ -4,7 +4,7 @@ A 3D model for comparing a house as it is today with remodel ideas. It opens on 
 
 The ideas are concepts, not engineered plans.
 
-`remodel-estimate.xlsx` is a rough, itemized cost estimate for each plan at market prices. It is not a bid.
+`remodel-estimate.xlsx` is a rough, itemized cost estimate. The first sheet shows planning costs with owner work and chosen finishes. The others price everything through contractors. It is not a bid.
 
 `floor-plans/` has a letter-size PDF of every mix, at 1/8 inch = 1 foot when printed at actual size.
 
