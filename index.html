@@ -36,6 +36,7 @@ header p{margin:0;font-size:14px;color:var(--soft)}
 #load i{display:block;height:6px;margin-top:8px;background:var(--line)}#load b{display:block;height:100%;width:0;background:var(--acc)}
 #files a{margin-left:6px;margin-right:10px}
 footer{background:var(--panel);padding:12px 20px 14px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:end;align-content:flex-start;height:32vh;overflow-y:auto;scrollbar-gutter:stable}
+#note .chk{margin:0;font-weight:600;font-size:13px;color:var(--soft);break-after:avoid}#note ul{margin:2px 0 12px;padding-left:18px}#note li{margin:2px 0}
 fieldset{border:0;margin:0;padding:0;max-width:100%}
 legend{padding:0;margin-bottom:5px;font-size:13px;font-weight:600;color:var(--soft)}
 .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
@@ -62,7 +63,7 @@ h1{font-size:24px}legend{margin-bottom:3px}
 footer{position:fixed;z-index:3;right:0;top:0;bottom:0;width:360px;height:auto;display:none;padding:14px 18px 20px;border-left:1px solid var(--line);box-shadow:-6px 0 18px #2a242026}
 .open footer{display:block}.open #nav{right:374px}.open #load{right:380px}
 footer>*{display:block}#shut{display:block;float:right;width:40px;min-height:40px;padding:0;font-size:22px}
-#note{columns:auto;font-size:14px;padding-top:8px}#note p{margin-bottom:10px}footer>small{margin-top:14px}
+#note{columns:auto;font-size:14px;padding-top:8px}#note p{margin-bottom:6px}#note ul{margin-bottom:16px}footer>small{margin-top:14px}
 #legend{display:block;margin-top:14px}#legend b{font-size:14px}#key{display:grid;justify-content:start;padding:6px 0 0}
 #how{margin-top:14px;font-size:13px}#files a{display:block;margin:6px 0 0}
 #flat svg{padding:8px}}
@@ -89,24 +90,24 @@ footer>*{display:block}#shut{display:block;float:right;width:40px;min-height:40p
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>
 <script>
 {
-const VER='6af96669';
-const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=4201823;
+const VER='dd7045c6';
+const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=4200838;
 const fail=t=>{$('msg').textContent=t;$('bar').parentNode.hidden=true};
 // feet in the model's own frame (x east, y north, z up) to scene metres
 const at=(x,y,z)=>new THREE.Vector3((x-36.5)*FT,z*FT,-(y+21)*FT);
 const HOME=[[-66,-58,40],[12,-24,0]];
 // the menu: [project id, code, name, small print, 1 if the change is inside so the roof has to come off to see it]. Must match combos() in floor_plans.py
-const ITEMS=[['Main plan: bathrooms, then bedrooms',[['bathfix','A1','Small bath fixes',"Hall bath redone in place, new master shower",1],['masterbath','A2','Larger master bath','A1, plus two sinks and more room. Uses the linen closet',1],['front','B','New bedrooms','Two equal bedrooms, wider entry, den. Alone or with A1 or A2',0]]],
- ['For someday',[['masterback','C1','Larger master bedroom','Pushed back 12 ft, with a tub room and two long closets. Needs A2',1],['closet','D1','Pantry closet','Only the water heater moves',1],['pantry','D2','Walk-in pantry','Furnace and water heater move',1],['garage','E','Garage bump-out','To the 20 ft line',0],['long','F','Longer kitchen','Needs D2 and E',1],['patio','G','Patio pergola',"12' × 16', solid roof",0]]]];
+const ITEMS=[['The plan, step by step',[['bathfix','A1','Small bath fixes','Hall bath redone in place, new master shower',1],['masterbath','A2','Larger master bath','Everything in A1, plus two sinks and more room',1],['front','B','New bedrooms','Two equal bedrooms, wider entry, den. Any time',0],['masterback','C','Larger master bedroom','12 ft deeper, tub room, two long closets. Needs A2',1]]],
+ ['Other ideas, any time',[['closet','D1','Pantry closet','Only the water heater moves',1],['pantry','D2','Walk-in pantry','Furnace and water heater move',1],['garage','E','Garage bump-out','To the 20 ft line',0],['long','F','Longer kitchen','Needs D2 and E',1],['patio','G','Patio pergola',"12' × 16', solid roof",0]]]];
 // kitchen storage as cabinet volume in cubic feet (kitchen_final.py)
 const STORAGE={'':197,'closet':229,'pantry':298,'pantry long':367};
 const checked=(p,id)=>id in p;
-const BATHS={bathfix:'A1',masterbath:'A2'},MASTERS={masterback:'C1'};   // choose one bath; the master needs A2
+// A2 holds everything in A1, so only one of the two is on at a time
 // Check or uncheck one project. Checking also turns on what it needs; unchecking also turns off what needs it. Returns a line saying what else changed.
 const flip=(p,id)=>{const on=!checked(p,id),add=(...k)=>k.forEach(q=>{p[q]=''}),cut=(...k)=>k.forEach(q=>{delete p[q]}),had=q=>checked(p,q);
-  const M=Object.keys(MASTERS).find(had),off=M?`${MASTERS[M]} went off too, since it needs A2.`:'';
-  if(id in BATHS){if(!on){cut(id,...Object.keys(MASTERS));return off}const was=Object.keys(BATHS).find(had);cut(...Object.keys(BATHS),...Object.keys(MASTERS));add(id);return was?`${BATHS[id]} replaces ${BATHS[was]}.${off?' '+off:''}`:''}
-  if(id in MASTERS){if(!on){cut(id);return ''}const a1=had('bathfix'),a2=had('masterbath');cut('bathfix',...Object.keys(MASTERS));add('masterbath',id);return M?`${MASTERS[id]} replaces ${MASTERS[M]}.`:a2?'':`${MASTERS[id]} needs A2, so it is on too.${a1?' A2 replaces A1.':''}`}
+  if(id==='bathfix'){if(!on){cut(id);return ''}const a2=had('masterbath'),c=had('masterback');cut('masterbath','masterback');add(id);return a2?`Back to A1 without the larger master bath.${c?' C went off too, since it needs A2.':''}`:''}
+  if(id==='masterbath'){if(!on){const c=had('masterback');cut(id,'masterback');return c?'C went off too, since it needs A2.':''}const a1=had('bathfix');cut('bathfix');add(id);return a1?'A2 includes everything in A1.':''}
+  if(id==='masterback'){if(!on){cut(id);return ''}const a2=had('masterbath');cut('bathfix');add('masterbath',id);return a2?'':'C needs A2, so it is on too.'}
   if(id==='long'){if(!on){cut('long');return ''}const m=[had('pantry')?'':'D2',had('garage')?'':'E'].filter(Boolean),c=had('closet');cut('closet');add('garage','pantry','long');return m.length?`F needs ${m.join(' and ')}, so ${m.length>1?'they are':'it is'} on too.${c?' D2 replaces D1.':''}`:''}
   const l='long' in p;if(!on){cut(id);if(l&&(id==='pantry'||id==='garage')){cut('long');return `F went off too, since it needs ${id==='pantry'?'D2':'E'}.`}return ''}
   add(id);if(id==='closet'&&'pantry' in p){cut('pantry','long');return 'D1 replaces D2.'+(l?' F went off too, since it needs D2.':'')}
@@ -216,13 +217,13 @@ const start=()=>{
     $('told').textContent=told.trim();tint();look();
     // one printable sheet per mix, named by the projects in it
     $('pdf').href='floor-plans/'+plan.id+'.pdf?v='+VER;$('pdfs').href='floor-plans/all-floor-plans.pdf?v='+VER;
-    const note=$('note'),say=(h,t)=>{const p=document.createElement('p'),b=document.createElement('b');b.textContent=h+' ';p.append(b,t);note.append(p)},on=projects.filter(p=>p.id in pick),sq=p=>typeof p.area==='number'?p.area:p.area[pick[p.id]]||0;note.replaceChildren();
+    const note=$('note'),say=(h,t,c=[])=>{const p=document.createElement('p'),b=document.createElement('b');b.textContent=h+' ';p.append(b,t);note.append(p);if(c.length){const u=document.createElement('ul');for(const x of c){const l=document.createElement('li');l.textContent=x;u.append(l)}const q=document.createElement('p');q.className='chk';q.textContent='Good to know';note.append(q,u)}},on=projects.filter(p=>p.id in pick),sq=p=>typeof p.area==='number'?p.area:p.area[pick[p.id]]||0;note.replaceChildren();
     if(!on.length)say('The house today.',`About ${SIZE.toLocaleString()} sq ft with the garage, ${Math.round(SIZE/LOT*100)}% of the lot.`);
-    else{for(const p of on){const ks=Object.keys(p.notes),n=p.notes[ks.find(k=>k===':'+pick[p.id])||ks.find(k=>k&&k in pick)||''];if(n)say((p.variants[pick[p.id]]||p.short)+(sq(p)?` adds about ${sq(p)} sq ft.`:'.'),n)}   // a note can have a version for when another project is on
+    else{for(const p of on){const ks=Object.keys(p.notes),n=p.notes[ks.find(k=>k===':'+pick[p.id])||ks.find(k=>k&&k in pick)||''];if(n)say((p.variants[pick[p.id]]||p.short)+(sq(p)?` adds about ${sq(p)} sq ft.`:'.'),n,p.checks)}   // a note can have a version for when another project is on
       {const t=SIZE+on.reduce((a,p)=>a+sq(p),0),f=t/LOT*100;say(`Total about ${t.toLocaleString()} sq ft, ${f.toFixed(1)}% of the lot.`,f>35?'That looks over the 35% limit; check with the city.':'The limit looks like 35%, about 3,000 sq ft. Confirm with the city.')}}
     {const k='long' in pick?'pantry long':'pantry' in pick?'pantry':'closet' in pick?'closet':'';if(k)say('Kitchen storage',`goes up about ${Math.round((STORAGE[k]/STORAGE['']-1)*20)*5}% from today, counting the pantry and the dining cabinets. Today's sizes are estimates.`)}
     renderer.shadowMap.needsUpdate=true;draw()};
-  const projects=[],ORDER=['front','bathfix','masterbath','masterback','garage','patio','closet','pantry','long'];
+  const projects=[],ORDER=ITEMS.flatMap(g=>g[1].map(q=>q[0]));   // details follow the menu
   // new work in orange: all of it while "Highlight changes" is on, or just the piece picked a moment ago
   const HOT=new THREE.MeshStandardMaterial({color:0xa82f06,roughness:.95});
   const tint=()=>{for(const r of recs)r.m.material=r.add&&r.layer!=='furniture'&&!r.mat.endsWith('lass')&&(changes||hot.some(h=>r.add.split('&').includes(h+':')))?HOT:r.own;draw()};
