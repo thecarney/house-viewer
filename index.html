@@ -83,25 +83,25 @@ footer>*{display:block}#shut{display:block;float:right;width:40px;min-height:40p
 <small id="note"></small>
 <div id="legend"><b>Floor plan key</b></div>
 <small>Existing rooms follow a measured floor plan; heights are estimated from photos. Projects are concepts, not engineered; their cabinets and furniture are estimates. </small>
-<small id="files">Download: <a id="pdf" href="floor-plans/all-floor-plans.pdf" download>This floor plan, 8.5 × 11 (PDF)</a> <a id="pdfs" href="floor-plans/all-floor-plans.pdf" download>All 140 floor plans (PDF)</a></small>
+<small id="files">Download: <a id="pdf" href="floor-plans/all-floor-plans.pdf" download>This floor plan, 8.5 × 11 (PDF)</a> <a id="pdfs" href="floor-plans/all-floor-plans.pdf" download>All 112 floor plans (PDF)</a></small>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>
 <script>
 {
-const VER='31a7c766';
-const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=4788699;
+const VER='6af96669';
+const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=4201823;
 const fail=t=>{$('msg').textContent=t;$('bar').parentNode.hidden=true};
 // feet in the model's own frame (x east, y north, z up) to scene metres
 const at=(x,y,z)=>new THREE.Vector3((x-36.5)*FT,z*FT,-(y+21)*FT);
 const HOME=[[-66,-58,40],[12,-24,0]];
 // the menu: [project id, code, name, small print, 1 if the change is inside so the roof has to come off to see it]. Must match combos() in floor_plans.py
 const ITEMS=[['Main plan: bathrooms, then bedrooms',[['bathfix','A1','Small bath fixes',"Hall bath redone in place, new master shower",1],['masterbath','A2','Larger master bath','A1, plus two sinks and more room. Uses the linen closet',1],['front','B','New bedrooms','Two equal bedrooms, wider entry, den. Alone or with A1 or A2',0]]],
- ['For someday',[['masterback','C1','Larger master bedroom','Pushed back 10 ft, with a tub room and second closet. Needs A2',1],['mastersuite','C2','New master suite','New bedroom off the back, tub room, toilet room, walk-in. Needs A2',1],['closet','D1','Pantry closet','Only the water heater moves',1],['pantry','D2','Walk-in pantry','Furnace and water heater move',1],['garage','E','Garage bump-out','To the 20 ft line',0],['long','F','Longer kitchen','Needs D2 and E',1],['patio','G','Patio pergola',"12' × 16', solid roof",0]]]];
+ ['For someday',[['masterback','C1','Larger master bedroom','Pushed back 12 ft, with a tub room and two long closets. Needs A2',1],['closet','D1','Pantry closet','Only the water heater moves',1],['pantry','D2','Walk-in pantry','Furnace and water heater move',1],['garage','E','Garage bump-out','To the 20 ft line',0],['long','F','Longer kitchen','Needs D2 and E',1],['patio','G','Patio pergola',"12' × 16', solid roof",0]]]];
 // kitchen storage as cabinet volume in cubic feet (kitchen_final.py)
 const STORAGE={'':197,'closet':229,'pantry':298,'pantry long':367};
 const checked=(p,id)=>id in p;
-const BATHS={bathfix:'A1',masterbath:'A2'},MASTERS={masterback:'C1',mastersuite:'C2'};   // choose one of each; both masters need A2
+const BATHS={bathfix:'A1',masterbath:'A2'},MASTERS={masterback:'C1'};   // choose one bath; the master needs A2
 // Check or uncheck one project. Checking also turns on what it needs; unchecking also turns off what needs it. Returns a line saying what else changed.
 const flip=(p,id)=>{const on=!checked(p,id),add=(...k)=>k.forEach(q=>{p[q]=''}),cut=(...k)=>k.forEach(q=>{delete p[q]}),had=q=>checked(p,q);
   const M=Object.keys(MASTERS).find(had),off=M?`${MASTERS[M]} went off too, since it needs A2.`:'';
@@ -222,7 +222,7 @@ const start=()=>{
       {const t=SIZE+on.reduce((a,p)=>a+sq(p),0),f=t/LOT*100;say(`Total about ${t.toLocaleString()} sq ft, ${f.toFixed(1)}% of the lot.`,f>35?'That looks over the 35% limit; check with the city.':'The limit looks like 35%, about 3,000 sq ft. Confirm with the city.')}}
     {const k='long' in pick?'pantry long':'pantry' in pick?'pantry':'closet' in pick?'closet':'';if(k)say('Kitchen storage',`goes up about ${Math.round((STORAGE[k]/STORAGE['']-1)*20)*5}% from today, counting the pantry and the dining cabinets. Today's sizes are estimates.`)}
     renderer.shadowMap.needsUpdate=true;draw()};
-  const projects=[],ORDER=['front','bathfix','masterbath','masterback','mastersuite','garage','patio','closet','pantry','long'];
+  const projects=[],ORDER=['front','bathfix','masterbath','masterback','garage','patio','closet','pantry','long'];
   // new work in orange: all of it while "Highlight changes" is on, or just the piece picked a moment ago
   const HOT=new THREE.MeshStandardMaterial({color:0xa82f06,roughness:.95});
   const tint=()=>{for(const r of recs)r.m.material=r.add&&r.layer!=='furniture'&&!r.mat.endsWith('lass')&&(changes||hot.some(h=>r.add.split('&').includes(h+':')))?HOT:r.own;draw()};
