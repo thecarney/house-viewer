@@ -84,20 +84,20 @@ footer>*{display:block}#shut{display:block;float:right;width:40px;min-height:40p
 <small id="note"></small>
 <div id="legend"><b>Floor plan key</b></div>
 <small>Existing rooms follow a measured floor plan; heights are estimated from photos. Projects are concepts, not engineered; their cabinets and furniture are estimates. </small>
-<small id="files">Download: <a id="pdf" href="floor-plans/all-floor-plans.pdf" download>This floor plan, 8.5 × 11 (PDF)</a> <a id="pdfs" href="floor-plans/all-floor-plans.pdf" download>All 112 floor plans (PDF)</a></small>
+<small id="files">Download: <a id="pdf" href="floor-plans/all-floor-plans.pdf" download>This floor plan, 8.5 × 11 (PDF)</a> <a id="pdfs" href="floor-plans/all-floor-plans.pdf" download>All 168 floor plans (PDF)</a></small>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>
 <script>
 {
-const VER='dd7045c6';
-const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=4200838;
+const VER='21647d8d';
+const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=5364217;
 const fail=t=>{$('msg').textContent=t;$('bar').parentNode.hidden=true};
 // feet in the model's own frame (x east, y north, z up) to scene metres
 const at=(x,y,z)=>new THREE.Vector3((x-36.5)*FT,z*FT,-(y+21)*FT);
 const HOME=[[-66,-58,40],[12,-24,0]];
 // the menu: [project id, code, name, small print, 1 if the change is inside so the roof has to come off to see it]. Must match combos() in floor_plans.py
-const ITEMS=[['The plan, step by step',[['bathfix','A1','Small bath fixes','Hall bath redone in place, new master shower',1],['masterbath','A2','Larger master bath','Everything in A1, plus two sinks and more room',1],['front','B','New bedrooms','Two equal bedrooms, wider entry, den. Any time',0],['masterback','C','Larger master bedroom','12 ft deeper, tub room, two long closets. Needs A2',1]]],
+const ITEMS=[['The plan, step by step',[['bathfix','A1','Small bath fixes','Hall bath redone in place, new master shower',1],['masterbath','A2','Larger master bath','Everything in A1, plus two sinks and more room',1],['front','B1','New bedrooms and den','Two bedrooms, wider entry, den. Any time',0],['frontbath','B2','New bedrooms and bath','Two bedrooms and a third bath. Any time',0],['masterback','C','Larger master bedroom','12 ft deeper, tub room, two long closets. Needs A2',1]]],
  ['Other ideas, any time',[['closet','D1','Pantry closet','Only the water heater moves',1],['pantry','D2','Walk-in pantry','Furnace and water heater move',1],['garage','E','Garage bump-out','To the 20 ft line',0],['long','F','Longer kitchen','Needs D2 and E',1],['patio','G','Patio pergola',"12' × 16', solid roof",0]]]];
 // kitchen storage as cabinet volume in cubic feet (kitchen_final.py)
 const STORAGE={'':197,'closet':229,'pantry':298,'pantry long':367};
@@ -110,6 +110,7 @@ const flip=(p,id)=>{const on=!checked(p,id),add=(...k)=>k.forEach(q=>{p[q]=''}),
   if(id==='masterback'){if(!on){cut(id);return ''}const a2=had('masterbath');cut('bathfix');add('masterbath',id);return a2?'':'C needs A2, so it is on too.'}
   if(id==='long'){if(!on){cut('long');return ''}const m=[had('pantry')?'':'D2',had('garage')?'':'E'].filter(Boolean),c=had('closet');cut('closet');add('garage','pantry','long');return m.length?`F needs ${m.join(' and ')}, so ${m.length>1?'they are':'it is'} on too.${c?' D2 replaces D1.':''}`:''}
   const l='long' in p;if(!on){cut(id);if(l&&(id==='pantry'||id==='garage')){cut('long');return `F went off too, since it needs ${id==='pantry'?'D2':'E'}.`}return ''}
+  if(id==='front'||id==='frontbath'){const o=id==='front'?'frontbath':'front',x=had(o);cut(o);add(id);return x?(id==='front'?'B1 replaces B2.':'B2 replaces B1.'):''}   // two versions of the same front addition
   add(id);if(id==='closet'&&'pantry' in p){cut('pantry','long');return 'D1 replaces D2.'+(l?' F went off too, since it needs D2.':'')}
   if(id==='pantry'&&'closet' in p){cut('closet');return 'D2 replaces D1.'}return ''};
 const LAYERS=['roof','trees','fences','sheds','fixtures','furniture','setbacks','house','yard'], TOGGLES=[['roof','Roof',true],['fixtures','Cabinets and fixtures',true],['furniture','Furniture',true],['setbacks','Setback lines',false]];
