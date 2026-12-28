@@ -26,7 +26,7 @@ header p{margin:0;font-size:14px;color:var(--soft)}
 #nav span{font-size:13px;font-weight:600;line-height:1.2;padding:3px 8px;border-radius:4px;background:var(--panel)}
 #zoom{display:grid;gap:6px}#zoom button{width:44px;padding:0;font-size:22px;line-height:1;display:grid;place-items:center}
 #tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}#tags [hidden]{display:none!important}#tags span{position:absolute;left:0;top:0;padding:3px 7px;border-radius:4px;background:var(--panel);font-size:13px;font-weight:600;line-height:1.2;text-align:center;white-space:nowrap;will-change:transform}#tags span i{display:block;white-space:pre-line;font-style:normal;font-weight:450;font-size:12px;color:var(--soft)}#tags .set{background:#b3261e;color:#fff}
-#picks{display:flex;flex-wrap:wrap;gap:12px 20px;flex:1 1 100%;margin-top:8px}#picks>fieldset{flex:1 1 280px}#picks button{display:grid;grid-template-columns:20px 22px minmax(0,1fr);gap:1px 8px;align-items:center;text-align:left;width:100%;padding:5px 9px;border-radius:0;margin-top:-1px;line-height:1.25}#picks button:first-child{border-radius:6px 6px 0 0;margin-top:0}#picks button:last-child{border-radius:0 0 6px 6px}#picks button:only-child{border-radius:6px}#picks button:hover,#picks button:focus-visible{z-index:1;position:relative}#picks u{grid-row:1/3;width:20px;height:20px;border:1.5px solid var(--on);border-radius:4px;background:#fff;display:grid;place-items:center;text-decoration:none}#picks button>b{grid-row:1/3;font-weight:700}#picks i{grid-column:3;font-style:normal;font-weight:450;font-size:13px;color:var(--soft)}#picks [aria-checked=true]{background:#efe8de}#picks [aria-checked=true] u{background:var(--on)}#picks [aria-checked=true] u::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}#picks [value=suite][aria-checked=true] u{background:#2f7a1e;border-color:#2f7a1e}
+#picks{display:flex;flex-wrap:wrap;gap:12px 20px;flex:1 1 100%;margin-top:8px}#picks>fieldset{flex:1 1 280px}#picks button{display:grid;grid-template-columns:20px 28px minmax(0,1fr);gap:1px 8px;align-items:center;text-align:left;width:100%;padding:5px 9px;border-radius:0;margin-top:-1px;line-height:1.25}#picks p{margin:-1px 0 0;padding:5px 9px 4px;border:1px solid var(--line);font-size:13px;font-weight:600;line-height:1.25;color:var(--soft)}#picks button.sub{padding-left:24px}#picks button:first-child{border-radius:6px 6px 0 0;margin-top:0}#picks button:last-child{border-radius:0 0 6px 6px}#picks button:only-child{border-radius:6px}#picks button:hover,#picks button:focus-visible{z-index:1;position:relative}#picks u{grid-row:1/3;width:20px;height:20px;border:1.5px solid var(--on);border-radius:4px;background:#fff;display:grid;place-items:center;text-decoration:none}#picks button>b{grid-row:1/3;font-weight:700}#picks i{grid-column:3;font-style:normal;font-weight:450;font-size:13px;color:var(--soft)}#picks [aria-checked=true]{background:#efe8de}#picks [aria-checked=true] u{background:var(--on)}#picks [aria-checked=true] u::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}#picks [value=suite][aria-checked=true] u{background:#2f7a1e;border-color:#2f7a1e}
 #sum{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:15px;margin-top:4px;min-height:32px}#sum b{font-weight:700}#told{display:block}#told:empty{display:none}#told{color:var(--acc);font-weight:600}#reset{min-height:32px;padding:0 10px;font-size:13px}
 [hidden]{display:none!important}
 #views{position:absolute;left:14px;top:14px;display:flex;gap:6px;z-index:2}button:disabled{opacity:.5;cursor:default}
@@ -90,15 +90,17 @@ footer>*{display:block}#shut{display:block;float:right;width:40px;min-height:40p
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>
 <script>
 {
-const VER='107fca6b';
-const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=3733476;
+const VER='96d4f47d';
+const $=i=>document.getElementById(i), FT=.3048, SIZE=1780, LOT=8600, BYTES=3733641;
 const fail=t=>{$('msg').textContent=t;$('bar').parentNode.hidden=true};
 // feet in the model's own frame (x east, y north, z up) to scene metres
 const at=(x,y,z)=>new THREE.Vector3((x-36.5)*FT,z*FT,-(y+21)*FT);
 const HOME=[[-66,-58,40],[12,-24,0]];
 // the menu: [project id, code, name, small print, 1 if the change is inside so the roof has to come off to see it]. Must match combos() in floor_plans.py
-const ITEMS=[['The plan, step by step',[['masterbath','A','Baths Only','Both baths redone, larger master bath',1],['frontbeds','B0','New bedrooms','Two bedrooms, no new bath. Any time',0],['frontentry','B1','New bedrooms, bath and entry','Two bedrooms, third bath, wide entry. Any time',0],['frontbath','B2','New bedrooms and bath','Two bedrooms and a third bath. Any time',0],['masterback','C','Larger master bedroom','12 ft deeper, tub room, two long closets. Needs A',1]]],
+const ITEMS=[['The plan, step by step',[['masterbath','A','Baths Only','Both baths redone, larger master bath',1],['frontentry','B1','New bedrooms, bath and entry','Bath and wide entry where Bed 1 is',0],['frontbeds','B2a','New bedrooms and storage','Storage where Bed 2 is. Can become B2b later',0],['frontbath','B2b','New bedrooms and bath','B2a with a third bath instead of storage',0],['masterback','C','Larger master bedroom','12 ft deeper, tub room, two long closets. Needs A',1]]],
  ['Other ideas, any time',[['closet','D1','Pantry closet','Only the water heater moves',1],['pantry','D2','Walk-in pantry','Furnace and water heater move',1],['patio','G','Patio pergola',"12' × 16', solid roof",0]]]];
+// a line in the menu above this project; the three B rows under it are indented
+const CAP={frontentry:'Front addition, any time. Pick one'}, FRONT={frontentry:'B1',frontbeds:'B2a',frontbath:'B2b'};
 // kitchen storage as cabinet volume in cubic feet (kitchen_final.py)
 const STORAGE={'':197,'closet':229,'pantry':298};
 const checked=(p,id)=>id in p;
@@ -107,7 +109,7 @@ const flip=(p,id)=>{const on=!checked(p,id),add=(...k)=>k.forEach(q=>{p[q]=''}),
   if(id==='masterbath'){if(!on){const c=had('masterback');cut(id,'masterback');return c?'C went off too, since it needs A.':''}add(id);return ''}
   if(id==='masterback'){if(!on){cut(id);return ''}const a=had('masterbath');add('masterbath',id);return a?'':'C needs A, so it is on too.'}
   if(!on){cut(id);return ''}
-  const B={frontbeds:'B0',frontentry:'B1',frontbath:'B2'};if(id in B){const x=Object.keys(B).find(q=>q!==id&&had(q));if(x)cut(x);add(id);return x?`${B[id]} replaces ${B[x]}.`:''}   // three versions of the same front addition
+  const B=FRONT;if(id in B){const x=Object.keys(B).find(q=>q!==id&&had(q));if(x)cut(x);add(id);return x?`${B[id]} replaces ${B[x]}.`:''}   // B1, or B2 with storage (a) or a bath (b)
   add(id);if(id==='closet'&&'pantry' in p){cut('pantry');return 'D1 replaces D2.'}
   if(id==='pantry'&&'closet' in p){cut('closet');return 'D2 replaces D1.'}return ''};
 const LAYERS=['roof','trees','fences','sheds','fixtures','furniture','setbacks','house','yard'], TOGGLES=[['roof','Roof',true],['fixtures','Cabinets and fixtures',true],['furniture','Furniture',true],['setbacks','Setback lines',false]];
@@ -303,7 +305,7 @@ const start=()=>{
   const build=list=>{for(const r of list){
     if(r.layer==='labels'){projects.push(...r.projects.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id)));plans.push(...r.plans);links=r.links;site=r.site;site.setbacks=r.setbacks;
       ITEMS.forEach(([n,L],g)=>{const f=document.createElement('fieldset'),l=document.createElement('legend'),d=document.createElement('div');d.id='g'+g;l.textContent=n;f.append(l,d);$('picks').append(f);
-        for(const [id,code,t,sub,inside] of L){const b=button('g'+g,'',false,()=>choose(id,inside)),el=(n,x)=>{const e=document.createElement(n);e.textContent=x;b.append(e)};b.removeAttribute('aria-pressed');b.setAttribute('role','checkbox');b.value=id;el('u','');el('b',code);el('span',t);el('i',sub)}});
+        for(const [id,code,t,sub,inside] of L){if(CAP[id]){const c=document.createElement('p');c.textContent=CAP[id];d.append(c)}const b=button('g'+g,'',false,()=>choose(id,inside)),el=(n,x)=>{const e=document.createElement(n);e.textContent=x;b.append(e)};b.removeAttribute('aria-pressed');b.setAttribute('role','checkbox');b.value=id;if(id in FRONT)b.className='sub';el('u','');el('b',code);el('span',t);el('i',sub)}});
       const named=()=>{const h=location.hash.slice(1);return plans.find(p=>p.id===h)?.pick||links[h]};addEventListener('hashchange',()=>{const p=named();if(p)load(p)});Object.assign(pick,named()||{});
       const drops=projects.flatMap(p=>p.drop);for(const [n,x,y,s] of r.rooms){const d=drops.filter(q=>q[0]===n);tag(n,s,at(x,y,3),()=>!d.some(q=>active(q[1])))}for(const p of projects)for(const [n,x,y,s,q] of p.rooms)tag(n,s,at(x,y,3),()=>active(q));
       for(const [n,a,v] of r.setbacks)tag(n,'',a==='x'?at(v,v<0?-34:-12,0):at(n[1]==='0'?-14:-21,v,0),1);continue}
